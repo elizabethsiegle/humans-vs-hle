@@ -11,5 +11,13 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "LEADERBOARD", "class_name": "LeaderboardDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["LeaderboardDO"] }
+  ]
 }
