@@ -1,0 +1,56 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "8904b6d07369",
+  "session_id": "68870e8b-3ef8-4cea-aa77-993a654052d2",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-14T23:13:59.605305Z",
+  "branch": "build-humans-vs-hle",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [],
+  "agent": "Claude Code",
+  "model": "claude-opus-4-8",
+  "turn_id": "f35c26822336",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 130,
+    "cache_creation_tokens": 125060,
+    "cache_read_tokens": 6509685,
+    "output_tokens": 48717,
+    "api_call_count": 66
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01KpTp6cg2nC9kqa2tjQExYR",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "superpowers:executing-plans"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "f35c26822336",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 19,
+        "end": 20,
+        "entry_ids": [
+          "be51299a-de4d-428a-9b9c-c21ca0552009"
+        ],
+        "tool_use_id": "toolu_01KpTp6cg2nC9kqa2tjQExYR"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01KpTp6cg2nC9kqa2tjQExYR"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: superpowers:executing-plans",
+        "default_collapsed": true
+      }
+    }
+  ]
+}
