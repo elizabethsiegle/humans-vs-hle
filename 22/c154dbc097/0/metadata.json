@@ -1,0 +1,86 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "22c154dbc097",
+  "session_id": "bd655f68-3457-4ae1-acc5-3854cf31ad76",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-14T21:31:24.438242Z",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "save_step_count": 1,
+  "files_touched": [],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5",
+  "turn_id": "9ecb870eecd4",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 1720,
+    "cache_creation_tokens": 88025,
+    "cache_read_tokens": 1631939,
+    "output_tokens": 26050,
+    "api_call_count": 27
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_019gxYUjknqDsBGD9o4hh6xz",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "superpowers:brainstorming"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "9ecb870eecd4",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 18,
+        "end": 19,
+        "entry_ids": [
+          "a740d960-f8a5-4b61-afe3-e00f6bcbe4ee"
+        ],
+        "tool_use_id": "toolu_019gxYUjknqDsBGD9o4hh6xz"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_019gxYUjknqDsBGD9o4hh6xz"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: superpowers:brainstorming",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 9,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 9
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 17,
+      "user_lines_removed": 3,
+      "agent_lines_added": 584961,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 17
+      },
+      "user_removed_per_file": {
+        ".venv/bin/python": 1,
+        ".venv/bin/python3": 1,
+        ".venv/bin/python3.9": 1
+      }
+    }
+  ]
+}
