@@ -1,0 +1,169 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "06fb8423ca80",
+  "session_id": "bd655f68-3457-4ae1-acc5-3854cf31ad76",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-14T21:51:10.058971Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5",
+  "turn_id": "ead57a19ece8",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 3160,
+    "cache_creation_tokens": 174652,
+    "cache_read_tokens": 3291054,
+    "output_tokens": 88671,
+    "api_call_count": 41
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_019gxYUjknqDsBGD9o4hh6xz",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "superpowers:brainstorming"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "ead57a19ece8",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 18,
+        "end": 19,
+        "entry_ids": [
+          "a740d960-f8a5-4b61-afe3-e00f6bcbe4ee"
+        ],
+        "tool_use_id": "toolu_019gxYUjknqDsBGD9o4hh6xz"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_019gxYUjknqDsBGD9o4hh6xz"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: superpowers:brainstorming",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_01H2zhcV6VXd3rEsC5exvcEh",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "superpowers:writing-plans"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "ead57a19ece8",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 152,
+        "end": 153,
+        "entry_ids": [
+          "20005f34-5f16-4dc7-9051-7be232cd2af8"
+        ],
+        "tool_use_id": "toolu_01H2zhcV6VXd3rEsC5exvcEh"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01H2zhcV6VXd3rEsC5exvcEh"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: superpowers:writing-plans",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_01SXTodoNbwF7P5RZVhAWm1f",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "durable-objects"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "ead57a19ece8",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 158,
+        "end": 159,
+        "entry_ids": [
+          "8ef5a2dd-5877-4ab1-bcb3-cb0c678f5dbb"
+        ],
+        "tool_use_id": "toolu_01SXTodoNbwF7P5RZVhAWm1f"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01SXTodoNbwF7P5RZVhAWm1f"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: durable-objects",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_01USZHe8BN1jHCZpxM6a8Wmq",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "wrangler"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "ead57a19ece8",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 159,
+        "end": 160,
+        "entry_ids": [
+          "cdbc1f61-67c1-415e-989a-bace5a6ed3d1"
+        ],
+        "tool_use_id": "toolu_01USZHe8BN1jHCZpxM6a8Wmq"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01USZHe8BN1jHCZpxM6a8Wmq"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: wrangler",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 3
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 18,
+      "user_lines_removed": 3,
+      "agent_lines_added": 584961,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 18
+      },
+      "user_removed_per_file": {
+        ".venv/bin/python": 1,
+        ".venv/bin/python3": 1,
+        ".venv/bin/python3.9": 1
+      }
+    }
+  ]
+}

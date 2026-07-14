@@ -1,0 +1,23 @@
+use superpowers for this project i am just starting now. make a web app game called Humans vs LLMs: Humanity's Last Exam. The webpage asks "can you beat LLMs on Humanity's Last Exam? Take the quiz here!" The app 
+- pulls 10 Qs (of different subject matters) from https://agi.safe.ai/
+- Make multiple choice questions the user can answer
+- provide a social media link and graphic to share how they did. this can be copy-and-pasteable or use the X API and should link to this app (which will be deployed on Cloudflare Workers)
+- after someone takes the quiz, they are added to the Human ranking durable leaderboard.
+- visitors to the webapp can click a button to see the leaderboard regardless
+- after someone submits their answers to the quiz, show the correct answers and what they submitted. Say something like: on average, {Fable 5/Opus 4.8/Muse Spark 1.1/GPT 5.5/models on the benchmark} out-performs humans on this question  by x%. The x % changes each time someone takes the quiz. Do the math to calculate that number.
+- whenever someone refreshes the page or revisits the page, they get different questions
+
+---
+
+can you load the dataset with
+from datasets import load_dataset
+
+dataset = load_dataset("cais/hle", split="test")
+
+---
+
+looks good
+
+---
+
+looks good
