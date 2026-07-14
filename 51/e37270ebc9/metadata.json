@@ -1,0 +1,24 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "51e37270ebc9",
+  "strategy": "manual-commit",
+  "branch": "build-humans-vs-hle",
+  "checkpoints_count": 1,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/51/e37270ebc9/0/metadata.json",
+      "transcript": "/51/e37270ebc9/0/full.jsonl",
+      "compact_transcript": "/51/e37270ebc9/0/transcript.jsonl",
+      "content_hash": "/51/e37270ebc9/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 142,
+    "cache_creation_tokens": 131071,
+    "cache_read_tokens": 7392947,
+    "output_tokens": 54083,
+    "api_call_count": 72
+  }
+}
