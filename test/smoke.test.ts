@@ -6,6 +6,6 @@ describe("Worker smoke test", () => {
     const res = await SELF.fetch("https://example.com/");
     expect(res.status).toBe(200);
     const text = await res.text();
-    expect(text).toContain("Coming soon");
+    expect(text).toContain("Humans vs LLMs");
   });
 });

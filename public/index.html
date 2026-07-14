@@ -2,9 +2,53 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Humans vs LLMs: Humanity's Last Exam</title>
+    <meta property="og:title" content="Can you beat LLMs on Humanity's Last Exam?" />
+    <meta property="og:image" content="/og-default.png" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <p>Coming soon.</p>
+    <main id="app">
+      <section id="view-home" class="view">
+        <h1>Humans vs LLMs</h1>
+        <p>Can you beat LLMs on Humanity's Last Exam? Take the quiz here!</p>
+        <button id="start-quiz-btn">Take the quiz</button>
+        <button id="view-leaderboard-btn" class="secondary">View leaderboard</button>
+      </section>
+
+      <section id="view-quiz" class="view" hidden>
+        <form id="quiz-form"></form>
+        <button id="submit-quiz-btn" type="button">Submit answers</button>
+      </section>
+
+      <section id="view-results" class="view" hidden>
+        <h2 id="results-score"></h2>
+        <p id="results-comparison"></p>
+        <div id="results-breakdown"></div>
+
+        <div id="leaderboard-submit">
+          <input id="nickname-input" maxlength="20" placeholder="Enter a nickname" />
+          <button id="add-to-leaderboard-btn">Add to leaderboard</button>
+          <p id="leaderboard-submit-status"></p>
+        </div>
+
+        <div id="share-panel">
+          <textarea id="share-text" readonly></textarea>
+          <button id="copy-share-btn">Copy share text</button>
+          <a id="share-image-link" target="_blank" rel="noopener">View share image</a>
+        </div>
+
+        <button id="results-view-leaderboard-btn" class="secondary">View leaderboard</button>
+        <button id="retake-quiz-btn" class="secondary">Take another quiz</button>
+      </section>
+
+      <section id="view-leaderboard" class="view" hidden>
+        <h2>Human Leaderboard</h2>
+        <ol id="leaderboard-list"></ol>
+        <button id="leaderboard-back-btn" class="secondary">Back</button>
+      </section>
+    </main>
+    <script src="/app.js"></script>
   </body>
 </html>
