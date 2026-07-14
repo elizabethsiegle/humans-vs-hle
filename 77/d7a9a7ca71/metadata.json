@@ -1,0 +1,28 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "77d7a9a7ca71",
+  "strategy": "manual-commit",
+  "branch": "build-humans-vs-hle",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/build-questions.py",
+    "src/questions.json",
+    "test/questions-data.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/77/d7a9a7ca71/0/metadata.json",
+      "transcript": "/77/d7a9a7ca71/0/full.jsonl",
+      "compact_transcript": "/77/d7a9a7ca71/0/transcript.jsonl",
+      "content_hash": "/77/d7a9a7ca71/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 2,
+    "cache_creation_tokens": 2622,
+    "cache_read_tokens": 121250,
+    "output_tokens": 783,
+    "api_call_count": 1
+  }
+}
