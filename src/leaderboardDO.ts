@@ -36,10 +36,10 @@ export class LeaderboardDO extends DurableObject<Env> {
 
   async top(limit: number): Promise<LeaderboardEntry[]> {
     return this.ctx.storage.sql
-      .exec<LeaderboardEntry>(
+      .exec<Record<string, SqlStorageValue>>(
         "SELECT nickname, score, total, date FROM entries ORDER BY score DESC, date ASC LIMIT ?",
         limit
       )
-      .toArray();
+      .toArray() as unknown as LeaderboardEntry[];
   }
 }
