@@ -1,0 +1,26 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "ec890792ef13",
+  "strategy": "manual-commit",
+  "branch": "build-humans-vs-hle",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/superpowers/plans/2026-07-14-humans-vs-hle.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ec/890792ef13/0/metadata.json",
+      "transcript": "/ec/890792ef13/0/full.jsonl",
+      "compact_transcript": "/ec/890792ef13/0/transcript.jsonl",
+      "content_hash": "/ec/890792ef13/0/content_hash.txt",
+      "prompt": "/ec/890792ef13/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 90,
+    "cache_creation_tokens": 101496,
+    "cache_read_tokens": 3804392,
+    "output_tokens": 33757,
+    "api_call_count": 46
+  }
+}
