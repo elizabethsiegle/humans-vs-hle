@@ -1,4 +1,6 @@
-const HLE_URL = "https://huggingface.co/datasets/cais/hle";
+// Public HLE site. (The cais/hle HuggingFace dataset is gated and 404s for
+// visitors who haven't accepted its terms, so we don't link there.)
+const HLE_URL = "https://lastexam.ai";
 
 let allQuestions = [];
 
@@ -24,7 +26,7 @@ async function init() {
   link.href = HLE_URL;
   link.target = "_blank";
   link.rel = "noopener";
-  link.textContent = "Browse the full benchmark on Hugging Face ↗";
+  link.textContent = "See the full benchmark at lastexam.ai ↗";
   intro.append(link);
 
   const stats = document.getElementById("bank-stats");
