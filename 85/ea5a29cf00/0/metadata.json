@@ -1,0 +1,94 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "85ea5a29cf00",
+  "session_id": "b9784efd-1482-491e-b241-64f40d77bbc5",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-15T16:03:10.680334Z",
+  "branch": "change-quiz-format-to-be-1-question-at-a-time",
+  "checkpoints_count": 5,
+  "save_step_count": 2,
+  "files_touched": [
+    "public/index.html"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-4-8",
+  "turn_id": "54122317a29b",
+  "checkpoint_transcript_start": 703,
+  "transcript_lines_at_start": 703,
+  "compact_transcript_start": 172,
+  "token_usage": {
+    "input_tokens": 25,
+    "cache_creation_tokens": 209976,
+    "cache_read_tokens": 2650685,
+    "output_tokens": 13168,
+    "api_call_count": 13
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_014qd1NuoYQ3JyYPUby2QGgo",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "run"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "54122317a29b",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 322,
+        "end": 323,
+        "entry_ids": [
+          "38d33587-8c73-452d-a4a0-064677ee3f1f"
+        ],
+        "tool_use_id": "toolu_014qd1NuoYQ3JyYPUby2QGgo"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_014qd1NuoYQ3JyYPUby2QGgo"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: run",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 18
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-07-15T16:03:10.602205Z",
+    "agent_lines": 2,
+    "agent_removed": 2,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 2,
+    "total_lines_changed": 4,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 20,
+      "user_lines_removed": 0,
+      "agent_lines_added": 7,
+      "agent_lines_removed": 25,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 20
+      }
+    }
+  ]
+}

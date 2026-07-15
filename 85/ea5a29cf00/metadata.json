@@ -1,0 +1,26 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "85ea5a29cf00",
+  "strategy": "manual-commit",
+  "branch": "change-quiz-format-to-be-1-question-at-a-time",
+  "checkpoints_count": 5,
+  "files_touched": [
+    "public/index.html"
+  ],
+  "sessions": [
+    {
+      "metadata": "/85/ea5a29cf00/0/metadata.json",
+      "transcript": "/85/ea5a29cf00/0/full.jsonl",
+      "compact_transcript": "/85/ea5a29cf00/0/transcript.jsonl",
+      "content_hash": "/85/ea5a29cf00/0/content_hash.txt",
+      "prompt": "/85/ea5a29cf00/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 25,
+    "cache_creation_tokens": 209976,
+    "cache_read_tokens": 2650685,
+    "output_tokens": 13168,
+    "api_call_count": 13
+  }
+}
