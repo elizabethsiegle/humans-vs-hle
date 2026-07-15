@@ -3,6 +3,10 @@ import type { Question, QuestionWithAnswer } from "./types";
 
 const ALL_QUESTIONS = raw as QuestionWithAnswer[];
 const QUIZ_SIZE = 10;
+// The survival quiz runs until the player gets 5 questions wrong, so it can
+// span many more than 10 questions. Serve a deep, category-diverse ordering
+// up front; a player who clears the whole set simply wins by exhaustion.
+export const SURVIVAL_SIZE = 30;
 const CHOICE_LETTERS = "ABCDEFGHIJ".split("");
 
 export function shuffle<T>(items: T[], rng: () => number = Math.random): T[] {
@@ -16,7 +20,8 @@ export function shuffle<T>(items: T[], rng: () => number = Math.random): T[] {
 
 export function pickQuizQuestions(
   rng: () => number = Math.random,
-  pool: QuestionWithAnswer[] = ALL_QUESTIONS
+  pool: QuestionWithAnswer[] = ALL_QUESTIONS,
+  size: number = QUIZ_SIZE
 ): QuestionWithAnswer[] {
   const byCategory = new Map<string, QuestionWithAnswer[]>();
   for (const q of pool) {
@@ -41,11 +46,11 @@ export function pickQuizQuestions(
     rng
   );
   for (const q of remaining) {
-    if (picked.length >= QUIZ_SIZE) break;
+    if (picked.length >= size) break;
     picked.push(q);
   }
 
-  return shuffle(picked.slice(0, QUIZ_SIZE), rng).map((q) => relabelChoices(q, rng));
+  return shuffle(picked.slice(0, size), rng).map((q) => relabelChoices(q, rng));
 }
 
 // Shuffle a question's choices for display variety, then re-letter them

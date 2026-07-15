@@ -1,6 +1,11 @@
 import { Hono } from "hono";
 import type { Env } from "./env";
-import { getQuestionsById, pickQuizQuestions, stripAnswers } from "./questions";
+import {
+  SURVIVAL_SIZE,
+  getQuestionsById,
+  pickQuizQuestions,
+  stripAnswers,
+} from "./questions";
 import { gradeQuiz, simulateModelComparison } from "./quiz";
 import {
   decryptAnswerKey,
@@ -21,7 +26,7 @@ const NICKNAME_MAX_LENGTH = 20;
 const SHARE_TOKEN_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 app.get("/api/quiz/new", async (c) => {
-  const questions = pickQuizQuestions();
+  const questions = pickQuizQuestions(Math.random, undefined, SURVIVAL_SIZE);
   const key = await importAesKey(c.env.QUIZ_TOKEN_KEY);
   const answerKey: QuizAnswerKey = {
     entries: questions.map((q) => ({ id: q.id, answer: q.answer })),
@@ -29,6 +34,29 @@ app.get("/api/quiz/new", async (c) => {
   };
   const token = await encryptAnswerKey(key, answerKey);
   return c.json({ token, questions: stripAnswers(questions) });
+});
+
+// Grades a single answer for immediate feedback in the one-question-at-a-time
+// flow. The correct answer for a question is only revealed here, after the
+// player has committed their own answer to it.
+app.post("/api/quiz/answer", async (c) => {
+  const body = await c.req.json<{ token: string; id: string; answer: string }>();
+  const key = await importAesKey(c.env.QUIZ_TOKEN_KEY);
+
+  let answerKey: QuizAnswerKey;
+  try {
+    answerKey = await decryptAnswerKey(key, body.token);
+  } catch {
+    return c.json({ error: "Invalid or expired quiz token" }, 400);
+  }
+
+  const entry = answerKey.entries.find((e) => e.id === body.id);
+  if (!entry) return c.json({ error: "Unknown question" }, 400);
+
+  return c.json({
+    correct: body.answer === entry.answer,
+    correctAnswer: entry.answer,
+  });
 });
 
 app.post("/api/quiz/submit", async (c) => {
@@ -42,10 +70,16 @@ app.post("/api/quiz/submit", async (c) => {
     return c.json({ error: "Invalid or expired quiz token" }, 400);
   }
 
-  const ids = answerKey.entries.map((e) => e.id);
   const correctAnswers = Object.fromEntries(answerKey.entries.map((e) => [e.id, e.answer]));
-  const questions = getQuestionsById(ids);
-  const graded = gradeQuiz(questions, correctAnswers, body.answers ?? {});
+  const userAnswers = body.answers ?? {};
+  // Survival scoring: grade only the questions the player actually reached,
+  // re-checking against the server-held answer key so the final score can't be
+  // forged by tampering with client-side tallies.
+  const answeredIds = answerKey.entries
+    .map((e) => e.id)
+    .filter((id) => id in userAnswers);
+  const questions = getQuestionsById(answeredIds);
+  const graded = gradeQuiz(questions, correctAnswers, userAnswers);
   const comparison = simulateModelComparison(graded.total, graded.score);
 
   const hmacKey = await importHmacKey(c.env.RESULT_TOKEN_SECRET);

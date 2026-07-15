@@ -20,26 +20,35 @@
         <h1><span class="brain">🧠</span> Humans vs LLMs <span class="bot">🤖</span></h1>
         <p class="tagline">Can you beat LLMs on Humanity's Last Exam? Take the quiz here!</p>
         <p class="intro">
-          Here's the deal: 10 real questions pulled straight from Humanity's Last
-          Exam — the benchmark built to stump even the smartest frontier models.
-          Answer them, get your score, and see how you'd have stacked up against
-          the AIs on the very same questions, then leave your name on the
+          10 questions pulled directly from Humanity's Last
+          Exam, the benchmark built to stump even the smartest frontier models.
+          Answer them, get your score, and see how you'd stack up against
+          LLMs on the very same questions. Then leave your name on the
           leaderboard. Fair warning: these are genuinely brutal, so don't sweat it
-          if the bots pull ahead. This whole thing was built end-to-end with
-          <a href="https://entire.io" target="_blank" rel="noopener">Entire.io</a>.
+          if the bots pull ahead.
+        </p>
+        <p class="intro-credit">
+          App built w/ Opus 4.8 and
+          <a href="https://entire.io" target="_blank" rel="noopener">Entire</a>, the next developer platform capturing prompts, decisions, and reasoning behind AI-generated code and attaching it to your commits in git so the "why" behind your code never gets lost. Get on the waitlist now!
         </p>
         <button id="start-quiz-btn">Take the quiz</button>
         <button id="view-leaderboard-btn" class="secondary">View leaderboard</button>
       </section>
 
       <section id="view-quiz" class="view" hidden>
+        <div id="scoreboard">
+          <span class="score-correct" id="score-correct">✓ 0</span>
+          <span class="score-incorrect" id="score-incorrect">✗ 0 / 5</span>
+        </div>
         <form id="quiz-form"></form>
-        <p id="quiz-warning" role="alert" hidden></p>
-        <button id="submit-quiz-btn" type="button">Submit answers</button>
+        <div id="answer-feedback" role="status" hidden></div>
+        <button id="submit-answer-btn" type="button" disabled>Submit answer</button>
+        <button id="next-question-btn" type="button" hidden>Next question</button>
       </section>
 
       <section id="view-results" class="view" hidden>
         <h2 id="results-score"></h2>
+        <p id="results-subtitle"></p>
         <p id="results-comparison"></p>
         <div id="results-breakdown"></div>
 
@@ -68,9 +77,9 @@
     <footer id="site-footer">
       <div class="footer-line">
         made w/ ❤️ in sf 🌉.
-        <a href="https://github.com/elizabethsiegle/humans-vs-hle" target="_blank" rel="noopener">code on github</a>
-        ·
         <a href="https://entire.io/gh/elizabethsiegle/humans-vs-hle" target="_blank" rel="noopener">code on entire</a>
+        ·
+        <a href="https://github.com/elizabethsiegle/humans-vs-hle" target="_blank" rel="noopener">code on github</a>
       </div>
       <div class="footer-line footer-credit">
         questions from

@@ -1,5 +1,6 @@
 import { SELF } from "cloudflare:test";
 import { describe, it, expect } from "vitest";
+import { SURVIVAL_SIZE } from "../src/questions";
 
 interface QuizNewResponse {
   token: string;
@@ -35,9 +36,9 @@ async function fetchNewQuiz(): Promise<QuizNewResponse> {
 }
 
 describe("GET /api/quiz/new", () => {
-  it("returns 10 questions without correct answers, plus a token", async () => {
+  it("returns a deep survival question set without correct answers, plus a token", async () => {
     const body = await fetchNewQuiz();
-    expect(body.questions).toHaveLength(10);
+    expect(body.questions).toHaveLength(SURVIVAL_SIZE);
     expect(body.token).toBeTruthy();
     for (const q of body.questions) {
       expect(q).not.toHaveProperty("answer");
@@ -53,11 +54,41 @@ describe("GET /api/quiz/new", () => {
   });
 });
 
-describe("POST /api/quiz/submit", () => {
-  it("grades answers, returns a comparison stat and a result token", async () => {
+describe("POST /api/quiz/answer", () => {
+  it("returns whether a single answer is correct plus the correct letter", async () => {
     const quiz = await fetchNewQuiz();
+    const q = quiz.questions[0];
+
+    const res = await SELF.fetch("https://example.com/api/quiz/answer", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token: quiz.token, id: q.id, answer: q.choices[0].letter }),
+    });
+    expect(res.status).toBe(200);
+    const body = await res.json<{ correct: boolean; correctAnswer: string }>();
+
+    expect(typeof body.correct).toBe("boolean");
+    expect(q.choices.map((c) => c.letter)).toContain(body.correctAnswer);
+    expect(body.correct).toBe(body.correctAnswer === q.choices[0].letter);
+  });
+
+  it("rejects a malformed token", async () => {
+    const res = await SELF.fetch("https://example.com/api/quiz/answer", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token: "not-a-real-token", id: "x", answer: "A" }),
+    });
+    expect(res.status).toBe(400);
+  });
+});
+
+describe("POST /api/quiz/submit", () => {
+  it("grades only the questions that were answered, plus a comparison and token", async () => {
+    const quiz = await fetchNewQuiz();
+    // Simulate a survival run that ended after answering the first 6 questions.
+    const answered = quiz.questions.slice(0, 6);
     const answers: Record<string, string> = {};
-    for (const q of quiz.questions) {
+    for (const q of answered) {
       answers[q.id] = q.choices[0].letter;
     }
 
@@ -69,8 +100,8 @@ describe("POST /api/quiz/submit", () => {
     expect(res.status).toBe(200);
     const body: QuizSubmitResponse = await res.json();
 
-    expect(body.total).toBe(10);
-    expect(body.questions).toHaveLength(10);
+    expect(body.total).toBe(6);
+    expect(body.questions).toHaveLength(6);
     expect(typeof body.comparison.outperformPercent).toBe("number");
     expect(body.resultToken).toBeTruthy();
   });

@@ -5,8 +5,12 @@ const views = {
   leaderboard: document.getElementById("view-leaderboard"),
 };
 
+const MAX_INCORRECT = 5;
+
 let currentQuiz = null; // { token, questions }
 let currentResult = null; // { comparison, resultToken, score, total }
+// Survival run state, reset by loadQuiz().
+let run = null; // { index, answers, correct, incorrect }
 
 function showView(name) {
   for (const [key, el] of Object.entries(views)) {
@@ -14,104 +18,147 @@ function showView(name) {
   }
 }
 
+// Some HLE questions/choices carry meaningful line breaks (grid puzzles, code
+// snippets, step-by-step directions). Default whitespace handling collapses
+// those into a single unreadable line, so mark multi-line text as preformatted.
+function setText(el, text) {
+  el.textContent = text;
+  if (text.includes("\n")) el.classList.add("preformatted");
+}
+
 async function loadQuiz() {
   const res = await fetch("/api/quiz/new");
   currentQuiz = await res.json();
-  renderQuizForm();
+  run = { index: 0, answers: {}, correct: 0, incorrect: 0 };
+  updateScoreboard();
+  renderCurrentQuestion();
   showView("quiz");
 }
 
-function renderQuizForm() {
+function updateScoreboard() {
+  document.getElementById("score-correct").textContent = `✓ ${run.correct}`;
+  document.getElementById(
+    "score-incorrect"
+  ).textContent = `✗ ${run.incorrect} / ${MAX_INCORRECT}`;
+}
+
+// Render the single current question with fresh, selectable choices.
+function renderCurrentQuestion() {
+  const q = currentQuiz.questions[run.index];
   const form = document.getElementById("quiz-form");
   form.innerHTML = "";
-  for (const [i, q] of currentQuiz.questions.entries()) {
-    const block = document.createElement("div");
-    block.className = "question-block";
-    block.dataset.qid = q.id;
 
-    const qnum = document.createElement("div");
-    qnum.className = "qnum";
-    qnum.textContent = `Question ${i + 1} of ${currentQuiz.questions.length}`;
-    block.appendChild(qnum);
+  const block = document.createElement("div");
+  block.className = "question-block";
+  block.dataset.qid = q.id;
 
-    const category = document.createElement("div");
-    category.className = "category";
-    category.textContent = q.category;
-    block.appendChild(category);
+  const qnum = document.createElement("div");
+  qnum.className = "qnum";
+  qnum.textContent = `Question ${run.index + 1}`;
+  block.appendChild(qnum);
 
-    const questionText = document.createElement("p");
-    questionText.textContent = q.question;
-    block.appendChild(questionText);
+  const category = document.createElement("div");
+  category.className = "category";
+  category.textContent = q.category;
+  block.appendChild(category);
 
-    for (const choice of q.choices) {
-      const row = document.createElement("label");
-      row.className = "choice-row";
+  const questionText = document.createElement("p");
+  setText(questionText, q.question);
+  block.appendChild(questionText);
 
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.name = `question-${q.id}`;
-      input.value = choice.letter;
+  const submitBtn = document.getElementById("submit-answer-btn");
+  for (const choice of q.choices) {
+    const row = document.createElement("label");
+    row.className = "choice-row";
+    row.dataset.letter = choice.letter;
 
-      const label = document.createElement("span");
-      label.textContent = `${choice.letter}. ${choice.text}`;
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = `question-${q.id}`;
+    input.value = choice.letter;
+    input.addEventListener("change", () => {
+      submitBtn.disabled = false;
+    });
 
-      row.appendChild(input);
-      row.appendChild(label);
-      block.appendChild(row);
-    }
+    const label = document.createElement("span");
+    setText(label, `${choice.letter}. ${choice.text}`);
 
-    form.appendChild(block);
+    row.appendChild(input);
+    row.appendChild(label);
+    block.appendChild(row);
   }
+
+  form.appendChild(block);
+
+  document.getElementById("answer-feedback").hidden = true;
+  submitBtn.hidden = false;
+  submitBtn.disabled = true;
+  document.getElementById("next-question-btn").hidden = true;
 }
 
-function collectAnswers() {
-  const answers = {};
-  for (const q of currentQuiz.questions) {
-    const selected = document.querySelector(`input[name="question-${q.id}"]:checked`);
-    if (selected) answers[q.id] = selected.value;
-  }
-  return answers;
+async function submitAnswer() {
+  const q = currentQuiz.questions[run.index];
+  const selected = document.querySelector(`input[name="question-${q.id}"]:checked`);
+  if (!selected) return;
+  const answer = selected.value;
+  run.answers[q.id] = answer;
+
+  const res = await fetch("/api/quiz/answer", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ token: currentQuiz.token, id: q.id, answer }),
+  });
+  const { correct, correctAnswer } = await res.json();
+
+  if (correct) run.correct += 1;
+  else run.incorrect += 1;
+  updateScoreboard();
+  revealAnswer(q, answer, correct, correctAnswer);
+
+  const gameOver = run.incorrect >= MAX_INCORRECT || run.index + 1 >= currentQuiz.questions.length;
+  const submitBtn = document.getElementById("submit-answer-btn");
+  const nextBtn = document.getElementById("next-question-btn");
+  submitBtn.hidden = true;
+  nextBtn.hidden = false;
+  nextBtn.textContent = gameOver ? "See your results" : "Next question";
+  nextBtn.dataset.gameOver = gameOver ? "yes" : "no";
 }
 
-function unansweredIds(answers) {
-  return currentQuiz.questions.map((q) => q.id).filter((id) => !(id in answers));
+// Lock the choices and mark the chosen and correct rows after answering.
+function revealAnswer(q, answer, correct, correctAnswer) {
+  for (const row of document.querySelectorAll("#quiz-form .choice-row")) {
+    const input = row.querySelector("input");
+    input.disabled = true;
+    const letter = row.dataset.letter;
+    if (letter === correctAnswer) row.classList.add("choice-correct");
+    if (letter === answer && !correct) row.classList.add("choice-wrong");
+  }
+
+  const feedback = document.getElementById("answer-feedback");
+  feedback.className = correct ? "correct" : "incorrect";
+  if (correct) {
+    feedback.textContent = "Correct! ✓";
+  } else {
+    const correctText = q.choices.find((c) => c.letter === correctAnswer)?.text ?? "";
+    feedback.textContent = `Incorrect ✗ — the answer was ${correctAnswer}. ${correctText}`;
+  }
+  feedback.hidden = false;
 }
 
-function highlightUnanswered(ids) {
-  const idSet = new Set(ids);
-  for (const block of document.querySelectorAll("#quiz-form .question-block")) {
-    block.classList.toggle("unanswered", idSet.has(block.dataset.qid));
+async function advanceQuestion() {
+  if (document.getElementById("next-question-btn").dataset.gameOver === "yes") {
+    await finishQuiz();
+    return;
   }
+  run.index += 1;
+  renderCurrentQuestion();
 }
 
-async function submitQuiz() {
-  const answers = collectAnswers();
-
-  const missing = unansweredIds(answers);
-  const warning = document.getElementById("quiz-warning");
-  if (missing.length > 0) {
-    highlightUnanswered(missing);
-    warning.hidden = false;
-    warning.textContent = `You haven't answered ${missing.length} question${
-      missing.length === 1 ? "" : "s"
-    } (highlighted below). Unanswered questions are marked incorrect — submit anyway?`;
-    const proceed = window.confirm(
-      `You left ${missing.length} question${
-        missing.length === 1 ? "" : "s"
-      } unanswered. They will be marked incorrect. Submit anyway?`
-    );
-    if (!proceed) {
-      const firstMissing = document.querySelector("#quiz-form .question-block.unanswered");
-      if (firstMissing) firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-  }
-  warning.hidden = true;
-
+async function finishQuiz() {
   const res = await fetch("/api/quiz/submit", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ token: currentQuiz.token, answers }),
+    body: JSON.stringify({ token: currentQuiz.token, answers: run.answers }),
   });
   currentResult = await res.json();
   renderResults();
@@ -121,7 +168,12 @@ async function submitQuiz() {
 function renderResults() {
   document.getElementById(
     "results-score"
-  ).textContent = `You scored ${currentResult.score}/${currentResult.total}`;
+  ).textContent = `You got ${currentResult.score} correct!`;
+
+  const outOfQuestions = currentResult.total - currentResult.score < MAX_INCORRECT;
+  document.getElementById("results-subtitle").textContent = outOfQuestions
+    ? `You cleared all ${currentResult.total} questions without ${MAX_INCORRECT} strikes — incredible.`
+    : `You answered ${currentResult.score} correctly before your ${MAX_INCORRECT} strikes ran out.`;
 
   const pct = currentResult.comparison.outperformPercent;
   const comparisonText =
@@ -147,7 +199,7 @@ function renderResults() {
     block.appendChild(category);
 
     const questionText = document.createElement("p");
-    questionText.textContent = q.question;
+    setText(questionText, q.question);
     block.appendChild(questionText);
 
     const answered = q.yourAnswer != null;
@@ -220,7 +272,8 @@ async function copyShareText() {
 
 document.getElementById("start-quiz-btn").addEventListener("click", loadQuiz);
 document.getElementById("view-leaderboard-btn").addEventListener("click", loadLeaderboard);
-document.getElementById("submit-quiz-btn").addEventListener("click", submitQuiz);
+document.getElementById("submit-answer-btn").addEventListener("click", submitAnswer);
+document.getElementById("next-question-btn").addEventListener("click", advanceQuestion);
 document.getElementById("add-to-leaderboard-btn").addEventListener("click", addToLeaderboard);
 document.getElementById("copy-share-btn").addEventListener("click", copyShareText);
 document.getElementById("results-view-leaderboard-btn").addEventListener("click", loadLeaderboard);

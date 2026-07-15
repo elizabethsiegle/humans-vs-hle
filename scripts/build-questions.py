@@ -14,11 +14,26 @@ import random
 
 from datasets import load_dataset
 
-LATEX_MARKERS = [
-    "\\(", "\\[", "$$", "\\frac", "\\sum", "\\int", "\\begin{",
-    "\\mathbb", "\\cdot", "\\theta", "\\pi_", "\\log", "\\alpha",
-    "\\beta", "\\in ", "\\forall", "\\exists",
-]
+# The frontend renders question/choice text verbatim (textContent), with no
+# LaTeX/Markdown engine. Any source markup therefore shows up as literal
+# characters ("$\mathsf{X}$", "*emphasis*", "3~{S}"), so we exclude rows that
+# contain it. This runs against the stem AND every choice — earlier versions
+# only scanned the stem, which let markup-laden answer choices slip through.
+MARKUP_RE = re.compile(
+    r"""
+    \\[a-zA-Z]+          | # TeX control words: \mathsf \frac \pi \oplus \ell ...
+    \\[()\[\]]           | # inline/display math delimiters: \( \) \[ \]
+    \$                   | # $...$ math delimiter
+    [\^_~]\{             | # braced super/subscript or stereodescriptor: ^{ _{ ~{
+    ```                  | # Markdown code fence
+    (?<!\w)\*[^\s*][^*]*\*(?!\w)  # *markdown emphasis*
+    """,
+    re.X,
+)
+
+
+def has_markup(text):
+    return bool(MARKUP_RE.search(text))
 
 MAX_STEM_LENGTH = 1200
 MIN_CHOICES = 4
@@ -47,8 +62,6 @@ def build():
         if row["answer_type"] != "multipleChoice" or row["image"]:
             continue
         question_text = row["question"]
-        if any(marker in question_text for marker in LATEX_MARKERS):
-            continue
         stem, choices = parse_choices(question_text)
         if not stem or not choices:
             continue
@@ -56,7 +69,13 @@ def build():
             continue
         if len(stem) > MAX_STEM_LENGTH:
             continue
+        # Only keep questions with a valid multiple-choice answer: the answer
+        # letter must correspond to one of the parsed choices.
         if row["answer"] not in [c["letter"] for c in choices]:
+            continue
+        # Drop rows whose stem or any choice contains raw markup the page
+        # can't render.
+        if has_markup(stem) or any(has_markup(c["text"]) for c in choices):
             continue
         candidates.append(
             {

@@ -44,4 +44,19 @@ describe("questions.json", () => {
     const ids = (questions as Array<{ id: string }>).map((q) => q.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
+
+  it("contains no raw markup that the page can't render", () => {
+    // The frontend renders text verbatim (no LaTeX/Markdown engine), so any
+    // source markup would show up as literal characters.
+    const MARKUP = /\\[a-zA-Z]+|\\[()[\]]|\$|[\^_~]\{|```|(?<!\w)\*[^\s*][^*]*\*(?!\w)/;
+    for (const q of questions as Array<{
+      question: string;
+      choices: Array<{ text: string }>;
+    }>) {
+      expect(MARKUP.test(q.question)).toBe(false);
+      for (const choice of q.choices) {
+        expect(MARKUP.test(choice.text)).toBe(false);
+      }
+    }
+  });
 });
