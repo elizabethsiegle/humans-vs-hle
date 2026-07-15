@@ -86,11 +86,22 @@ h2 {
   color: #2b2450;
 }
 
-.intro a {
+.intro a,
+.intro-credit a {
   color: var(--primary);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+
+.intro-credit {
+  text-align: center;
+  max-width: 48ch;
+  margin: 0 auto 20px;
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #2b2450;
 }
 
 #view-home {
@@ -126,6 +137,12 @@ button:active {
   box-shadow: 0 0 0 var(--ink);
 }
 
+/* `button { display: block }` above overrides the UA `[hidden]` rule, so the
+   hidden attribute alone won't hide a button — restore it explicitly. */
+button[hidden] {
+  display: none;
+}
+
 button.secondary {
   background: var(--paper);
   color: var(--ink);
@@ -150,6 +167,17 @@ button.secondary:hover {
   line-height: 1.45;
 }
 
+/* Multi-line stems/choices (grid puzzles, code, step-by-step directions):
+   preserve line breaks and align columns with a monospace font instead of
+   collapsing everything onto one line. */
+.preformatted {
+  white-space: pre-wrap;
+  font-family: "SFMono-Regular", ui-monospace, "Menlo", "Consolas", monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-x: auto;
+}
+
 .qnum {
   font-family: "Fredoka", sans-serif;
   font-weight: 600;
@@ -170,6 +198,67 @@ button.secondary:hover {
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
+}
+
+/* ---- Score / misses display ---- */
+#scoreboard {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+#scoreboard span {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 8px 18px;
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  background: var(--paper);
+}
+
+.score-display {
+  color: var(--good);
+}
+
+.score-misses {
+  color: var(--bad);
+}
+
+/* ---- Per-question feedback + answer reveal ---- */
+#answer-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  font-size: 16px;
+  background: var(--paper);
+}
+
+#answer-feedback.correct {
+  background: #dcfce7;
+}
+
+#answer-feedback.incorrect {
+  background: #ffe4e6;
+}
+
+.choice-row.choice-correct {
+  background: #dcfce7;
+  box-shadow: inset 0 0 0 3px var(--good);
+}
+
+.choice-row.choice-wrong {
+  background: #ffe4e6;
+  box-shadow: inset 0 0 0 3px var(--bad);
+}
+
+.choice-row input[type="radio"]:disabled + span {
+  opacity: 0.9;
 }
 
 /* ---- Answer choices as tappable pills ---- */
@@ -305,13 +394,13 @@ textarea#share-text {
 }
 
 /* ---- Leaderboard ---- */
-#leaderboard-list {
+.leaderboard-list {
   list-style: none;
   padding: 0;
   counter-reset: rank;
 }
 
-#leaderboard-list li {
+.leaderboard-list li {
   counter-increment: rank;
   background: var(--paper);
   border: 2px solid var(--ink);
@@ -323,7 +412,7 @@ textarea#share-text {
   position: relative;
 }
 
-#leaderboard-list li::before {
+.leaderboard-list li::before {
   content: counter(rank);
   position: absolute;
   left: 12px;
@@ -341,9 +430,29 @@ textarea#share-text {
   font-family: "Fredoka", sans-serif;
 }
 
-#leaderboard-list li:nth-child(1)::before { background: var(--sun); color: var(--ink); }
-#leaderboard-list li:nth-child(2)::before { background: #cbd5e1; color: var(--ink); }
-#leaderboard-list li:nth-child(3)::before { background: #fdba74; color: var(--ink); }
+.leaderboard-list li:nth-child(1)::before { background: var(--sun); color: var(--ink); }
+.leaderboard-list li:nth-child(2)::before { background: #cbd5e1; color: var(--ink); }
+.leaderboard-list li:nth-child(3)::before { background: #fdba74; color: var(--ink); }
+
+#results-leaderboard {
+  margin-top: 18px;
+}
+
+#results-leaderboard h3 {
+  font-family: "Fredoka", sans-serif;
+  margin-bottom: 10px;
+}
+
+#results-breakdown-panel {
+  margin-top: 18px;
+}
+
+#results-breakdown-panel > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-family: "Fredoka", sans-serif;
+  padding: 6px 0;
+}
 
 /* ---- Sticky footer ---- */
 #site-footer {

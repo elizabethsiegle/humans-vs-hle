@@ -2,6 +2,9 @@ import { defineWorkersConfig } from "@cloudflare/vitest-pool-workers/config";
 
 export default defineWorkersConfig({
   test: {
+    // Don't descend into nested git worktrees (e.g. .claude/worktrees/*),
+    // which carry their own copies of these tests and would run twice.
+    exclude: ["**/node_modules/**", "**/.claude/worktrees/**"],
     poolOptions: {
       workers: {
         // workers-og's ImageResponse uses the Cache API, which is

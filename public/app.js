@@ -5,8 +5,12 @@ const views = {
   leaderboard: document.getElementById("view-leaderboard"),
 };
 
+const MAX_INCORRECT = 5; // the run ends when the player misses this many
+
 let currentQuiz = null; // { token, questions }
 let currentResult = null; // { comparison, resultToken, score, total }
+// Run state, reset by loadQuiz().
+let run = null; // { index, answers, correct, incorrect }
 
 function showView(name) {
   for (const [key, el] of Object.entries(views)) {
@@ -14,114 +18,168 @@ function showView(name) {
   }
 }
 
+// Some HLE questions/choices carry meaningful line breaks (grid puzzles, code
+// snippets, step-by-step directions). Default whitespace handling collapses
+// those into a single unreadable line, so mark multi-line text as preformatted.
+function setText(el, text) {
+  el.textContent = text;
+  if (text.includes("\n")) el.classList.add("preformatted");
+}
+
 async function loadQuiz() {
   const res = await fetch("/api/quiz/new");
   currentQuiz = await res.json();
-  renderQuizForm();
+  run = { index: 0, answers: {}, correct: 0, incorrect: 0 };
+  updateScoreboard();
+  renderCurrentQuestion();
   showView("quiz");
 }
 
-function renderQuizForm() {
+function updateScoreboard() {
+  document.getElementById("score-display").textContent = `Score: ${run.correct}`;
+  document.getElementById(
+    "score-misses"
+  ).textContent = `Misses: ${run.incorrect} / ${MAX_INCORRECT}`;
+}
+
+// Render the single current question with fresh, selectable choices.
+function renderCurrentQuestion() {
+  const q = currentQuiz.questions[run.index];
   const form = document.getElementById("quiz-form");
   form.innerHTML = "";
-  for (const [i, q] of currentQuiz.questions.entries()) {
-    const block = document.createElement("div");
-    block.className = "question-block";
-    block.dataset.qid = q.id;
 
-    const qnum = document.createElement("div");
-    qnum.className = "qnum";
-    qnum.textContent = `Question ${i + 1} of ${currentQuiz.questions.length}`;
-    block.appendChild(qnum);
+  const block = document.createElement("div");
+  block.className = "question-block";
+  block.dataset.qid = q.id;
 
-    const category = document.createElement("div");
-    category.className = "category";
-    category.textContent = q.category;
-    block.appendChild(category);
+  const qnum = document.createElement("div");
+  qnum.className = "qnum";
+  qnum.textContent = `Question ${run.index + 1}`;
+  block.appendChild(qnum);
 
-    const questionText = document.createElement("p");
-    questionText.textContent = q.question;
-    block.appendChild(questionText);
+  const category = document.createElement("div");
+  category.className = "category";
+  category.textContent = q.category;
+  block.appendChild(category);
 
-    for (const choice of q.choices) {
-      const row = document.createElement("label");
-      row.className = "choice-row";
+  const questionText = document.createElement("p");
+  setText(questionText, q.question);
+  block.appendChild(questionText);
 
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.name = `question-${q.id}`;
-      input.value = choice.letter;
+  const submitBtn = document.getElementById("submit-answer-btn");
+  for (const choice of q.choices) {
+    const row = document.createElement("label");
+    row.className = "choice-row";
+    row.dataset.letter = choice.letter;
 
-      const label = document.createElement("span");
-      label.textContent = `${choice.letter}. ${choice.text}`;
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = `question-${q.id}`;
+    input.value = choice.letter;
+    input.addEventListener("change", () => {
+      submitBtn.disabled = false;
+    });
 
-      row.appendChild(input);
-      row.appendChild(label);
-      block.appendChild(row);
-    }
+    const label = document.createElement("span");
+    setText(label, `${choice.letter}. ${choice.text}`);
 
-    form.appendChild(block);
+    row.appendChild(input);
+    row.appendChild(label);
+    block.appendChild(row);
+  }
+
+  form.appendChild(block);
+
+  document.getElementById("answer-feedback").hidden = true;
+  submitBtn.hidden = false;
+  submitBtn.disabled = true;
+  document.getElementById("next-question-btn").hidden = true;
+}
+
+async function submitAnswer() {
+  const q = currentQuiz.questions[run.index];
+  const selected = document.querySelector(`input[name="question-${q.id}"]:checked`);
+  if (!selected) return;
+  const answer = selected.value;
+  run.answers[q.id] = answer;
+
+  const res = await fetch("/api/quiz/answer", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ token: currentQuiz.token, id: q.id, answer }),
+  });
+  const { correct, correctAnswer } = await res.json();
+
+  if (correct) run.correct += 1;
+  else run.incorrect += 1;
+  updateScoreboard();
+  revealAnswer(q, answer, correct, correctAnswer);
+
+  // The run ends on the 5th miss (or if the question pool is exhausted).
+  // Correct answers never end it, so the score keeps climbing past 5.
+  const gameOver = run.incorrect >= MAX_INCORRECT || run.index + 1 >= currentQuiz.questions.length;
+  document.getElementById("submit-answer-btn").hidden = true;
+  const nextBtn = document.getElementById("next-question-btn");
+
+  if (gameOver) {
+    // No "next question" on game over — go straight to the game-over screen
+    // with the leaderboard entry form and standings.
+    nextBtn.hidden = true;
+    await finishQuiz();
+  } else {
+    nextBtn.hidden = false;
+    nextBtn.textContent = "Next question";
   }
 }
 
-function collectAnswers() {
-  const answers = {};
-  for (const q of currentQuiz.questions) {
-    const selected = document.querySelector(`input[name="question-${q.id}"]:checked`);
-    if (selected) answers[q.id] = selected.value;
+// Lock the choices and mark the chosen and correct rows after answering.
+function revealAnswer(q, answer, correct, correctAnswer) {
+  for (const row of document.querySelectorAll("#quiz-form .choice-row")) {
+    const input = row.querySelector("input");
+    input.disabled = true;
+    const letter = row.dataset.letter;
+    if (letter === correctAnswer) row.classList.add("choice-correct");
+    if (letter === answer && !correct) row.classList.add("choice-wrong");
   }
-  return answers;
+
+  const feedback = document.getElementById("answer-feedback");
+  feedback.className = correct ? "correct" : "incorrect";
+  if (correct) {
+    feedback.textContent = "Correct! ✓";
+  } else {
+    const correctText = q.choices.find((c) => c.letter === correctAnswer)?.text ?? "";
+    feedback.textContent = `Incorrect ✗ — the answer was ${correctAnswer}. ${correctText}`;
+  }
+  feedback.hidden = false;
 }
 
-function unansweredIds(answers) {
-  return currentQuiz.questions.map((q) => q.id).filter((id) => !(id in answers));
+function advanceQuestion() {
+  run.index += 1;
+  renderCurrentQuestion();
 }
 
-function highlightUnanswered(ids) {
-  const idSet = new Set(ids);
-  for (const block of document.querySelectorAll("#quiz-form .question-block")) {
-    block.classList.toggle("unanswered", idSet.has(block.dataset.qid));
-  }
-}
-
-async function submitQuiz() {
-  const answers = collectAnswers();
-
-  const missing = unansweredIds(answers);
-  const warning = document.getElementById("quiz-warning");
-  if (missing.length > 0) {
-    highlightUnanswered(missing);
-    warning.hidden = false;
-    warning.textContent = `You haven't answered ${missing.length} question${
-      missing.length === 1 ? "" : "s"
-    } (highlighted below). Unanswered questions are marked incorrect — submit anyway?`;
-    const proceed = window.confirm(
-      `You left ${missing.length} question${
-        missing.length === 1 ? "" : "s"
-      } unanswered. They will be marked incorrect. Submit anyway?`
-    );
-    if (!proceed) {
-      const firstMissing = document.querySelector("#quiz-form .question-block.unanswered");
-      if (firstMissing) firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-  }
-  warning.hidden = true;
-
+async function finishQuiz() {
   const res = await fetch("/api/quiz/submit", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ token: currentQuiz.token, answers }),
+    body: JSON.stringify({ token: currentQuiz.token, answers: run.answers }),
   });
   currentResult = await res.json();
   renderResults();
+  await loadLeaderboardInto("results-leaderboard-list");
   showView("results");
 }
 
 function renderResults() {
   document.getElementById(
     "results-score"
-  ).textContent = `You scored ${currentResult.score}/${currentResult.total}`;
+  ).textContent = `Score: ${currentResult.score}`;
+
+  const missed = currentResult.total - currentResult.score;
+  document.getElementById("results-subtitle").textContent =
+    missed >= MAX_INCORRECT
+      ? `You answered ${currentResult.score} correctly before missing ${MAX_INCORRECT}. These are brutal — the bots struggle too.`
+      : `You cleared all ${currentResult.total} questions with ${currentResult.score} correct — incredible.`;
 
   const pct = currentResult.comparison.outperformPercent;
   const comparisonText =
@@ -147,7 +205,7 @@ function renderResults() {
     block.appendChild(category);
 
     const questionText = document.createElement("p");
-    questionText.textContent = q.question;
+    setText(questionText, q.question);
     block.appendChild(questionText);
 
     const answered = q.yourAnswer != null;
@@ -181,9 +239,10 @@ function renderResults() {
   }
 
   const shareUrl = `${location.origin}/?r=${encodeURIComponent(currentResult.resultToken)}`;
+  const plural = currentResult.score === 1 ? "" : "s";
   document.getElementById(
     "share-text"
-  ).value = `I scored ${currentResult.score}/${currentResult.total} on Humanity's Last Exam. Can you beat LLMs? ${shareUrl}`;
+  ).value = `I got ${currentResult.score} question${plural} right on Humanity's Last Exam before missing ${MAX_INCORRECT}. Can you beat LLMs? ${shareUrl}`;
   document.getElementById("share-image-link").href = `/api/share/${currentResult.resultToken}.png`;
   document.getElementById("leaderboard-submit-status").textContent = "";
   document.getElementById("nickname-input").value = "";
@@ -198,18 +257,25 @@ async function addToLeaderboard() {
   });
   const status = document.getElementById("leaderboard-submit-status");
   status.textContent = res.ok ? "Added to the leaderboard!" : "Could not submit — try retaking the quiz.";
+  // Refresh the standings shown on the game-over screen to include the entry.
+  if (res.ok) await loadLeaderboardInto("results-leaderboard-list");
 }
 
-async function loadLeaderboard() {
+// Fetch the leaderboard and render it into the given <ol> by id.
+async function loadLeaderboardInto(listId) {
   const res = await fetch("/api/leaderboard");
   const { entries } = await res.json();
-  const list = document.getElementById("leaderboard-list");
+  const list = document.getElementById(listId);
   list.innerHTML = "";
   for (const entry of entries) {
     const item = document.createElement("li");
-    item.textContent = `${entry.nickname} — ${entry.score}/${entry.total}`;
+    item.textContent = `${entry.nickname} — ${entry.score} correct`;
     list.appendChild(item);
   }
+}
+
+async function loadLeaderboard() {
+  await loadLeaderboardInto("leaderboard-list");
   showView("leaderboard");
 }
 
@@ -220,10 +286,10 @@ async function copyShareText() {
 
 document.getElementById("start-quiz-btn").addEventListener("click", loadQuiz);
 document.getElementById("view-leaderboard-btn").addEventListener("click", loadLeaderboard);
-document.getElementById("submit-quiz-btn").addEventListener("click", submitQuiz);
+document.getElementById("submit-answer-btn").addEventListener("click", submitAnswer);
+document.getElementById("next-question-btn").addEventListener("click", advanceQuestion);
 document.getElementById("add-to-leaderboard-btn").addEventListener("click", addToLeaderboard);
 document.getElementById("copy-share-btn").addEventListener("click", copyShareText);
-document.getElementById("results-view-leaderboard-btn").addEventListener("click", loadLeaderboard);
 document.getElementById("retake-quiz-btn").addEventListener("click", loadQuiz);
 document.getElementById("leaderboard-back-btn").addEventListener("click", () => showView("home"));
 

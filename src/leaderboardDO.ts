@@ -35,9 +35,11 @@ export class LeaderboardDO extends DurableObject<Env> {
   }
 
   async top(limit: number): Promise<LeaderboardEntry[]> {
+    // Rank by most correct, then fewest questions taken to get there (a more
+    // efficient run beats a longer one at the same score), then earliest.
     return this.ctx.storage.sql
       .exec<Record<string, SqlStorageValue>>(
-        "SELECT nickname, score, total, date FROM entries ORDER BY score DESC, date ASC LIMIT ?",
+        "SELECT nickname, score, total, date FROM entries ORDER BY score DESC, total ASC, date ASC LIMIT ?",
         limit
       )
       .toArray() as unknown as LeaderboardEntry[];
