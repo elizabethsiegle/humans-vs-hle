@@ -454,6 +454,156 @@ textarea#share-text {
   padding: 6px 0;
 }
 
+/* ---- Home: link to the question bank ---- */
+.home-link {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---- Question bank (browse page) ---- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.bank-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.bank-pill {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 16px;
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.bank-pill-quiz {
+  background: var(--lime);
+  color: var(--ink);
+}
+.bank-pill-benchmark {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bank-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#bank-search,
+#bank-category {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: #fff;
+  border: var(--border);
+  border-radius: 12px;
+}
+#bank-search {
+  flex: 1 1 220px;
+}
+#bank-category {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.bank-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2b2450;
+  margin: 0 0 12px;
+}
+
+.bank-table-wrap {
+  overflow-x: auto;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--paper);
+}
+
+#bank-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+#bank-table thead th {
+  text-align: left;
+  font-family: "Fredoka", sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 14px;
+  background: var(--primary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+}
+
+#bank-table tbody td {
+  padding: 12px 14px;
+  border-top: 2px solid var(--ink);
+  vertical-align: top;
+}
+
+#bank-table .bank-num {
+  color: #6b7280;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#bank-table .bank-author {
+  color: #2b2450;
+  white-space: nowrap;
+}
+
+#bank-table summary {
+  cursor: pointer;
+  font-weight: 500;
+  line-height: 1.4;
+}
+#bank-table summary:hover {
+  color: var(--primary);
+}
+
+.bank-choices {
+  margin: 10px 0 6px;
+  padding-left: 20px;
+}
+.bank-choices li {
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.bank-empty {
+  text-align: center;
+  font-weight: 600;
+  padding: 24px;
+}
+
 /* ---- Sticky footer ---- */
 #site-footer {
   position: fixed;

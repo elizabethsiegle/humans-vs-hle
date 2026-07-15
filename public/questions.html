@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Question bank · Humans vs LLMs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section class="view">
+        <a class="back-link" href="/">← Back to the quiz</a>
+        <h1>📚 Question bank</h1>
+        <p class="intro" id="bank-intro">Loading questions…</p>
+
+        <div id="bank-stats" class="bank-stats" hidden></div>
+
+        <div class="bank-controls">
+          <input
+            id="bank-search"
+            type="search"
+            placeholder="Search questions, categories, authors…"
+            autocomplete="off"
+          />
+          <select id="bank-category" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+
+        <p id="bank-count" class="bank-count"></p>
+
+        <div class="bank-table-wrap">
+          <table id="bank-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Category</th>
+                <th>Question</th>
+                <th>Author</th>
+              </tr>
+            </thead>
+            <tbody id="bank-tbody"></tbody>
+          </table>
+        </div>
+        <p id="bank-empty" class="bank-empty" hidden>No questions match your search.</p>
+      </section>
+    </main>
+    <footer id="site-footer">
+      <div class="footer-line">
+        made w/ ❤️ in sf 🌉.
+        <a href="https://entire.io/gh/elizabethsiegle/humans-vs-hle" target="_blank" rel="noopener">code on entire</a>
+        ·
+        <a href="https://github.com/elizabethsiegle/humans-vs-hle" target="_blank" rel="noopener">code on github</a>
+      </div>
+      <div class="footer-line footer-credit">
+        questions from
+        <a href="https://huggingface.co/datasets/cais/hle" target="_blank" rel="noopener">Humanity's Last Exam</a>
+        (<a href="https://arxiv.org/abs/2501.14249" target="_blank" rel="noopener">arXiv:2501.14249</a>, MIT)
+      </div>
+    </footer>
+    <script src="/questions.js"></script>
+  </body>
+</html>

@@ -70,6 +70,19 @@ export function stripAnswers(questions: QuestionWithAnswer[]): Question[] {
   return questions.map(({ answer: _answer, ...rest }) => rest);
 }
 
+// Every quiz question (answers stripped) for the public browse page. Sorted by
+// category then question for a stable table order.
+export function getAllQuestions(): Question[] {
+  return stripAnswers(ALL_QUESTIONS).sort(
+    (a, b) => a.category.localeCompare(b.category) || a.question.localeCompare(b.question)
+  );
+}
+
+// Size of the full HLE benchmark the quiz pool is drawn from (for the browse
+// page's "N of TOTAL" framing and the link to the rest). Static reference
+// figure from the cais/hle test split.
+export const HLE_BENCHMARK_TOTAL = 2500;
+
 export function getQuestionsById(ids: string[]): Question[] {
   const byId = new Map(ALL_QUESTIONS.map((q) => [q.id, q]));
   return ids.map((id) => {
