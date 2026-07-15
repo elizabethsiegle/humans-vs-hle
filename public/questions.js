@@ -116,7 +116,6 @@ function render() {
   for (const [i, q] of rows.entries()) {
     const card = document.createElement("details");
     card.className = "qcard";
-    card.style.setProperty("--cat-color", categoryColor(q.category));
 
     const summary = document.createElement("summary");
 

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-15T00:00:00.000Z",
+  "title": "Design System: Humans vs LLMs — The Adult SAT",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Electric Grape" },
+      "primary-deep": { "role": "primary", "displayName": "Electric Grape Deep" },
+      "accent": { "role": "secondary", "displayName": "Hot Bubblegum" },
+      "lime": { "role": "tertiary", "displayName": "Highlighter Lime" },
+      "sun": { "role": "tertiary", "displayName": "Warm Sun" },
+      "ink": { "role": "neutral", "displayName": "Ink" },
+      "paper": { "role": "neutral", "displayName": "Paper" },
+      "good": { "role": "feedback", "displayName": "Go Green" },
+      "bad": { "role": "feedback", "displayName": "Strike Red" },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft" },
+      "muted": { "role": "neutral", "displayName": "Muted" },
+      "line": { "role": "neutral", "displayName": "Line" },
+      "silver": { "role": "feedback", "displayName": "Silver (2nd place)" },
+      "bg-sun": { "role": "neutral", "displayName": "BG Sun" },
+      "bg-coral": { "role": "neutral", "displayName": "BG Coral" },
+      "bg-periwinkle": { "role": "neutral", "displayName": "BG Periwinkle" },
+      "surface-lilac": { "role": "neutral", "displayName": "Surface Lilac" },
+      "surface-grape": { "role": "neutral", "displayName": "Surface Grape" },
+      "surface-pink": { "role": "neutral", "displayName": "Surface Pink" },
+      "surface-good": { "role": "feedback", "displayName": "Surface Good" },
+      "surface-bad": { "role": "feedback", "displayName": "Surface Bad" },
+      "cat-bio": { "role": "category", "displayName": "Biology/Medicine" },
+      "cat-chem": { "role": "category", "displayName": "Chemistry" },
+      "cat-eng": { "role": "category", "displayName": "Engineering" },
+      "cat-hum": { "role": "category", "displayName": "Humanities" },
+      "cat-phys": { "role": "category", "displayName": "Physics" }
+    },
+    "shadows": [
+      { "name": "shadow", "value": "5px 5px 0 #211a3e", "purpose": "Default hard offset shadow for cards and primary buttons." },
+      { "name": "shadow-sm", "value": "3px 3px 0 #211a3e", "purpose": "Smaller hard shadow for chips, scoreboard, banners." },
+      { "name": "focus", "value": "4px 4px 0 #7c3aed", "purpose": "Hard offset shadow used as the input focus ring." }
+    ],
+    "motion": [
+      { "name": "press", "value": "transform 0.08s ease, box-shadow 0.08s ease", "purpose": "Press-Down interaction on buttons: lift on hover, slam down on active." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main call to action; physically depresses on click.",
+      "html": "<button class=\"ds-btn-primary\">Take the quiz</button>",
+      "css": ".ds-btn-primary { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; padding: 14px 18px; color: #fff; background: #7c3aed; border: 3px solid #211a3e; border-radius: 14px; box-shadow: 5px 5px 0 #211a3e; cursor: pointer; transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease; } .ds-btn-primary:hover { background: #8b46f0; transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #211a3e; } .ds-btn-primary:active { transform: translate(5px, 5px); box-shadow: 0 0 0 #211a3e; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Lower-emphasis action; fills warm sun on hover.",
+      "html": "<button class=\"ds-btn-secondary\">View leaderboard</button>",
+      "css": ".ds-btn-secondary { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; padding: 14px 18px; color: #211a3e; background: #fff; border: 3px solid #211a3e; border-radius: 14px; box-shadow: 5px 5px 0 #211a3e; cursor: pointer; transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease; } .ds-btn-secondary:hover { background: #ffd166; transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #211a3e; }"
+    },
+    {
+      "name": "Question Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White block floating on the gradient with an all-Ink border; the category badge carries category identity.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-badge\">MATH</span><p>If f(x) = x² + 3x, what is f′(2)?</p></div>",
+      "css": ".ds-card { background: #fff; border: 3px solid #211a3e; border-radius: 18px; box-shadow: 5px 5px 0 #211a3e; padding: 20px; } .ds-card p { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.45; margin: 8px 0 0; color: #211a3e; } .ds-badge { display: inline-block; background: #b9f227; border: 2px solid #211a3e; border-radius: 999px; padding: 3px 12px; font-family: Fredoka, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "cat-chip",
+      "description": "Filter pill with a color dot and count; fills its category color when active.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip ds-chip-active\">Math <span class=\"ds-chip-count\">17</span></button><button class=\"ds-chip\"><span class=\"ds-dot\"></span>Physics <span class=\"ds-chip-count\">14</span></button></div>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #211a3e; background: #fff; border: 2px solid #211a3e; border-radius: 999px; padding: 7px 12px; box-shadow: 2px 2px 0 #211a3e; cursor: pointer; } .ds-chip:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 #211a3e; } .ds-chip-active { background: #b9f227; } .ds-dot { width: 12px; height: 12px; border: 2px solid #211a3e; border-radius: 50%; background: #5eead4; } .ds-chip-count { font-family: Fredoka, sans-serif; font-size: 11px; padding: 1px 7px; background: #211a3e; color: #fff; border-radius: 999px; }"
+    },
+    {
+      "name": "Answer Choice",
+      "kind": "custom",
+      "refersTo": "choice-row",
+      "description": "Tappable pill row; selected state adds an inset grape ring.",
+      "html": "<label class=\"ds-choice ds-choice-selected\"><input type=\"radio\" checked><span>B. The second option</span></label>",
+      "css": ".ds-choice { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 2px solid #211a3e; border-radius: 12px; background: #fbf5ff; font-family: 'Space Grotesk', sans-serif; cursor: pointer; } .ds-choice:hover { background: #fce7f3; transform: translateX(3px); } .ds-choice-selected { background: #ede9fe; box-shadow: inset 0 0 0 3px #7c3aed; font-weight: 600; } .ds-choice input { width: 20px; height: 20px; accent-color: #7c3aed; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Full-pill search field with a hard grape focus shadow.",
+      "html": "<input class=\"ds-search\" type=\"search\" placeholder=\"Search questions, categories, authors…\">",
+      "css": ".ds-search { font-family: 'Space Grotesk', sans-serif; font-size: 15px; padding: 12px 16px; color: #211a3e; background: #fff; border: 3px solid #211a3e; border-radius: 999px; box-shadow: 3px 3px 0 #211a3e; } .ds-search:focus { outline: none; box-shadow: 4px 4px 0 #7c3aed; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pop-Quiz Arcade",
+    "overview": "A brutally hard exam wearing the outfit of a Saturday-morning arcade game. Thick ink outlines, hard zero-blur offset shadows, candy-bright fills, and a sunrise gradient sky make every surface tactile and press-able. Playful, cheeky, self-aware; the seriousness lives in the questions, never the chrome.",
+    "keyCharacteristics": [
+      "Neo-brutalist: heavy borders, hard no-blur shadows, high contrast.",
+      "Candy palette on a warm sunrise gradient, not flat white.",
+      "Tactile, physical interaction (press-down buttons, lifting cards).",
+      "Two personality fonts — a rounded display and a technical body.",
+      "Loud but legible: the noise never costs readability."
+    ],
+    "rules": [
+      { "name": "The Ink-Outline Rule", "body": "Every colored surface is bounded by an Ink (#211a3e) border and casts an Ink shadow; color never floats borderless.", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Fredoka speaks for the interface (chrome, labels, buttons); Space Grotesk speaks the content (questions, answers, prose). Don't cross the streams.", "section": "typography" },
+      { "name": "The Press-Down Rule", "body": "Interaction moves the shadow: hover lifts up-left and grows the shadow; active slams down and removes it, so controls feel physically pushed into the page.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do outline every colored surface with an Ink border and a hard, zero-blur Ink shadow.",
+      "Do make interaction physical: lift on hover, press down on click.",
+      "Do keep Fredoka for chrome/labels and Space Grotesk for content.",
+      "Do float white cards on the sunrise gradient.",
+      "Do lean into the joke — cheeky, self-aware copy is part of the design.",
+      "Do keep body text readable and controls keyboard-operable, however loud the surface."
+    ],
+    "donts": [
+      "Don't ship generic AI slop: no gradient text, cream/beige backgrounds, glassmorphism, or identical card grids.",
+      "Don't drift toward sterile corporate SaaS (navy-and-gray enterprise calm).",
+      "Don't use soft, blurred, ambient shadows; shadows here are hard and offset.",
+      "Don't use colored side-stripe borders (border-left/right >1px as an accent); the category badge carries identity and the frame stays all-Ink.",
+      "Don't set questions/answers in Fredoka or buttons/labels in Space Grotesk.",
+      "Don't let playfulness drop body-text contrast below readable."
+    ]
+  }
+}
