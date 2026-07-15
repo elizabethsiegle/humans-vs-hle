@@ -6,6 +6,7 @@ import {
   getQuestionsById,
 } from "../src/questions";
 import type { QuestionWithAnswer } from "../src/types";
+import raw from "../src/questions.json";
 
 function fixedRng(sequence: number[]): () => number {
   let i = 0;
@@ -40,6 +41,33 @@ describe("pickQuizQuestions", () => {
     for (const q of picked) {
       const letters = q.choices.map((c) => c.letter);
       expect(new Set(letters).size).toBe(letters.length);
+    }
+  });
+
+  it("labels choices sequentially A, B, C, ... in display order", () => {
+    const picked = pickQuizQuestions(Math.random);
+    const ALPHABET = "ABCDEF".split("");
+    for (const q of picked) {
+      const expected = ALPHABET.slice(0, q.choices.length);
+      expect(q.choices.map((c) => c.letter)).toEqual(expected);
+    }
+  });
+
+  it("remaps the answer letter to the relabeled correct choice", () => {
+    // The answer must point at a real choice, and that choice's text must be
+    // the correct answer's text from the original bank.
+    const rawById = new Map(
+      (raw as QuestionWithAnswer[]).map((q) => [q.id, q])
+    );
+    const picked = pickQuizQuestions(Math.random);
+    for (const q of picked) {
+      const answerChoice = q.choices.find((c) => c.letter === q.answer);
+      expect(answerChoice).toBeDefined();
+      const original = rawById.get(q.id)!;
+      const originalCorrectText = original.choices.find(
+        (c) => c.letter === original.answer
+      )!.text;
+      expect(answerChoice!.text).toBe(originalCorrectText);
     }
   });
 });

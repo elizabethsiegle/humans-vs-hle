@@ -3,6 +3,7 @@ import type { Question, QuestionWithAnswer } from "./types";
 
 const ALL_QUESTIONS = raw as QuestionWithAnswer[];
 const QUIZ_SIZE = 10;
+const CHOICE_LETTERS = "ABCDEFGHIJ".split("");
 
 export function shuffle<T>(items: T[], rng: () => number = Math.random): T[] {
   const arr = [...items];
@@ -44,10 +45,20 @@ export function pickQuizQuestions(
     picked.push(q);
   }
 
-  return shuffle(picked.slice(0, QUIZ_SIZE), rng).map((q) => ({
-    ...q,
-    choices: shuffle(q.choices, rng),
-  }));
+  return shuffle(picked.slice(0, QUIZ_SIZE), rng).map((q) => relabelChoices(q, rng));
+}
+
+// Shuffle a question's choices for display variety, then re-letter them
+// sequentially (A, B, C, ...) so the visible labels stay in order, and remap
+// `answer` to the new letter of the originally-correct choice.
+function relabelChoices(
+  q: QuestionWithAnswer,
+  rng: () => number
+): QuestionWithAnswer {
+  const shuffled = shuffle(q.choices, rng);
+  const correctIndex = shuffled.findIndex((c) => c.letter === q.answer);
+  const choices = shuffled.map((c, i) => ({ letter: CHOICE_LETTERS[i]!, text: c.text }));
+  return { ...q, choices, answer: CHOICE_LETTERS[correctIndex]! };
 }
 
 export function stripAnswers(questions: QuestionWithAnswer[]): Question[] {
