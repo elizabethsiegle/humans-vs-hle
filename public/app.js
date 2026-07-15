@@ -27,6 +27,7 @@ function renderQuizForm() {
   for (const q of currentQuiz.questions) {
     const block = document.createElement("div");
     block.className = "question-block";
+    block.dataset.qid = q.id;
 
     const category = document.createElement("div");
     category.className = "category";
@@ -67,8 +68,41 @@ function collectAnswers() {
   return answers;
 }
 
+function unansweredIds(answers) {
+  return currentQuiz.questions.map((q) => q.id).filter((id) => !(id in answers));
+}
+
+function highlightUnanswered(ids) {
+  const idSet = new Set(ids);
+  for (const block of document.querySelectorAll("#quiz-form .question-block")) {
+    block.classList.toggle("unanswered", idSet.has(block.dataset.qid));
+  }
+}
+
 async function submitQuiz() {
   const answers = collectAnswers();
+
+  const missing = unansweredIds(answers);
+  const warning = document.getElementById("quiz-warning");
+  if (missing.length > 0) {
+    highlightUnanswered(missing);
+    warning.hidden = false;
+    warning.textContent = `You haven't answered ${missing.length} question${
+      missing.length === 1 ? "" : "s"
+    } (highlighted below). Unanswered questions are marked incorrect — submit anyway?`;
+    const proceed = window.confirm(
+      `You left ${missing.length} question${
+        missing.length === 1 ? "" : "s"
+      } unanswered. They will be marked incorrect. Submit anyway?`
+    );
+    if (!proceed) {
+      const firstMissing = document.querySelector("#quiz-form .question-block.unanswered");
+      if (firstMissing) firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+  }
+  warning.hidden = true;
+
   const res = await fetch("/api/quiz/submit", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -106,14 +140,17 @@ function renderResults() {
     questionText.textContent = q.question;
     block.appendChild(questionText);
 
+    const answered = q.yourAnswer != null;
     const yourAnswer = document.createElement("p");
     yourAnswer.className = q.correct ? "correct" : "incorrect";
-    yourAnswer.textContent = `Your answer: ${q.yourAnswer ?? "(none)"} ${q.correct ? "✓" : "✗"}`;
+    yourAnswer.textContent = answered
+      ? `Your answer: ${q.yourAnswer} ${q.correct ? "✓" : "✗"}`
+      : "You didn't answer this question ✗";
     block.appendChild(yourAnswer);
 
     if (!q.correct) {
       const correctAnswer = document.createElement("p");
-      correctAnswer.className = "correct";
+      correctAnswer.className = "muted-answer";
       correctAnswer.textContent = `Correct answer: ${q.correctAnswer}`;
       block.appendChild(correctAnswer);
     }
