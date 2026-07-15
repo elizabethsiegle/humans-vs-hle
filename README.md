@@ -1,83 +1,81 @@
-# Humans vs LLMs: Humanity's Last Exam
+# 🧠 Humans vs LLMs 🤖
 
-Can you beat LLMs on Humanity's Last Exam? A 10-question multiple-choice quiz
-built from real [HLE](https://agi.safe.ai/) questions, with a simulated
-comparison against real frontier-model benchmark accuracy and a persistent
-human leaderboard. Runs entirely on Cloudflare Workers.
+Can you beat the bots on [Humanity's Last Exam](https://agi.safe.ai/)?
 
-## Local development
+This is a little quiz app: 10 real questions pulled straight from the HLE
+benchmark — the one built to stump even the smartest frontier models. Answer
+them, get your score, and see how you'd stack up against the LLMs on the exact
+same questions. Then leave your name on the leaderboard.
+
+Fair warning: these are genuinely brutal. Don't sweat it if the bots pull
+ahead.
+
+It runs entirely on Cloudflare Workers (Hono for routing, a Durable Object for
+the leaderboard).
+
+## Built with Entire
+
+This app was built with Opus 4.8 and [Entire](https://entire.io) — the next
+developer platform that captures the prompts, decisions, and reasoning behind
+AI-generated code and attaches them to your commits in git, so the *why* behind
+your code never gets lost. [Get on the waitlist](https://entire.io), and you
+can browse [the code (and its story) on Entire](https://entire.io/gh/elizabethsiegle/humans-vs-hle).
+
+## Run it locally
 
 ```bash
 npm install
 cp .dev.vars.example .dev.vars
-# then replace both placeholder values in .dev.vars, e.g.:
+# fill in both secrets, e.g.:
 #   printf "QUIZ_TOKEN_KEY=%s\n" "$(openssl rand -base64 32)"
 #   printf "RESULT_TOKEN_SECRET=%s\n" "$(openssl rand -base64 32)"
 npm run dev
 ```
 
-## Tests
+Run the tests with `npm run test`.
+
+## Deploy it
 
 ```bash
-npm run test
-```
-
-## Deployment
-
-```bash
-wrangler secret put QUIZ_TOKEN_KEY        # paste an `openssl rand -base64 32` value
-wrangler secret put RESULT_TOKEN_SECRET   # paste a different `openssl rand -base64 32` value
+wrangler secret put QUIZ_TOKEN_KEY        # an `openssl rand -base64 32` value
+wrangler secret put RESULT_TOKEN_SECRET   # a different one
 npm run deploy
 ```
 
-## Regenerating the question bank
+## The questions
 
 The question bank in `src/questions.json` is curated offline from the gated
-`cais/hle` Hugging Face dataset — the deployed Worker never calls Hugging
-Face or agi.safe.ai at request time. To refresh it:
+[`cais/hle`](https://huggingface.co/datasets/cais/hle) Hugging Face dataset —
+questions, choices, and answers are used **verbatim**. The deployed Worker
+never calls Hugging Face or agi.safe.ai at request time.
 
-1. Accept the dataset terms at https://huggingface.co/datasets/cais/hle
-2. `hf auth login` (or set up a Hugging Face token locally)
+To refresh it:
+
+1. Accept the dataset terms on [Hugging Face](https://huggingface.co/datasets/cais/hle)
+2. `hf auth login` (or set a local HF token)
 3. `pip3 install -U datasets`
 4. `python3 scripts/build-questions.py`
 
-## Data source & citation
+Model comparison figures live in `src/models.ts`, sourced from
+[Scale AI's leaderboard](https://labs.scale.com/leaderboard/humanitys_last_exam).
+Update the `accuracy` values and `AS_OF` date as new scores are published.
 
-All quiz questions, answer choices, and correct answers are taken **verbatim**
-from the [Humanity's Last Exam](https://huggingface.co/datasets/cais/hle) (HLE)
-benchmark by the Center for AI Safety & Scale AI (MIT license). The build
-script only filters to text-only multiple-choice questions and splits each
-row's `question` field into a stem + parsed choices — the wording, options,
-and answers are unchanged. Each question retains its HLE `id` and `author_name`
-for attribution (surfaced per-question in the results view).
+## Credit
 
-To cite the benchmark:
-
-```bibtex
-@article{phan2025lastexam,
-      title = {A benchmark of expert-level academic questions to assess {AI} capabilities},
-      author = {{Center for AI Safety} and {Scale AI} and {HLE Contributors Consortium}},
-      journal = {Nature},
-      volume = {649},
-      pages = {1139--1146},
-      year = {2026},
-      doi = {10.1038/s41586-025-09962-4},
-      eprint = {2501.14249},
-      archivePrefix = {arXiv},
-      primaryClass = {cs.LG},
-      url = {https://arxiv.org/abs/2501.14249}
-}
-```
-
-To cite an individual question, reference its HLE `id` (and `author_name` where
-present) together with the dataset above — e.g. *"HLE question
+Questions are from **Humanity's Last Exam** by the Center for AI Safety & Scale
+AI (MIT license). To cite one, reference its HLE `id` (and `author_name` where
+present) alongside the dataset — e.g. *"HLE question
 `66fcfe789608881c6aecde88`, contributed by Mohammad M, Humanity's Last Exam
 (cais/hle)."*
 
-## Refreshing model comparison figures
-
-`src/models.ts` stores each model's published overall HLE accuracy, sourced
-from Scale AI's official leaderboard
-(https://labs.scale.com/leaderboard/humanitys_last_exam). Update the
-`accuracy` values and the `AS_OF` date in that file periodically as new
-scores are published.
+```
+@misc{phan2025humanitysexam,
+      title={Humanity's Last Exam},
+      author={Long Phan and others},
+      year={2025},
+      eprint={2501.14249},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2501.14249}
+}
+```
