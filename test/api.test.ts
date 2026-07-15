@@ -1,6 +1,6 @@
 import { SELF } from "cloudflare:test";
 import { describe, it, expect } from "vitest";
-import { SURVIVAL_SIZE } from "../src/questions";
+import { QUIZ_POOL_SIZE } from "../src/questions";
 
 interface QuizNewResponse {
   token: string;
@@ -38,7 +38,7 @@ async function fetchNewQuiz(): Promise<QuizNewResponse> {
 describe("GET /api/quiz/new", () => {
   it("returns a deep survival question set without correct answers, plus a token", async () => {
     const body = await fetchNewQuiz();
-    expect(body.questions).toHaveLength(SURVIVAL_SIZE);
+    expect(body.questions).toHaveLength(QUIZ_POOL_SIZE);
     expect(body.token).toBeTruthy();
     for (const q of body.questions) {
       expect(q).not.toHaveProperty("answer");

@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import type { Env } from "./env";
 import {
-  SURVIVAL_SIZE,
+  QUIZ_POOL_SIZE,
   getQuestionsById,
   pickQuizQuestions,
   stripAnswers,
@@ -26,7 +26,7 @@ const NICKNAME_MAX_LENGTH = 20;
 const SHARE_TOKEN_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 app.get("/api/quiz/new", async (c) => {
-  const questions = pickQuizQuestions(Math.random, undefined, SURVIVAL_SIZE);
+  const questions = pickQuizQuestions(Math.random, undefined, QUIZ_POOL_SIZE);
   const key = await importAesKey(c.env.QUIZ_TOKEN_KEY);
   const answerKey: QuizAnswerKey = {
     entries: questions.map((q) => ({ id: q.id, answer: q.answer })),
@@ -72,9 +72,9 @@ app.post("/api/quiz/submit", async (c) => {
 
   const correctAnswers = Object.fromEntries(answerKey.entries.map((e) => [e.id, e.answer]));
   const userAnswers = body.answers ?? {};
-  // Survival scoring: grade only the questions the player actually reached,
-  // re-checking against the server-held answer key so the final score can't be
-  // forged by tampering with client-side tallies.
+  // Grade only the questions the player actually reached, re-checking against
+  // the server-held answer key so the final score can't be forged by tampering
+  // with client-side tallies.
   const answeredIds = answerKey.entries
     .map((e) => e.id)
     .filter((id) => id in userAnswers);

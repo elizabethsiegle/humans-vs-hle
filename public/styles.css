@@ -137,6 +137,12 @@ button:active {
   box-shadow: 0 0 0 var(--ink);
 }
 
+/* `button { display: block }` above overrides the UA `[hidden]` rule, so the
+   hidden attribute alone won't hide a button — restore it explicitly. */
+button[hidden] {
+  display: none;
+}
+
 button.secondary {
   background: var(--paper);
   color: var(--ink);
@@ -194,7 +200,7 @@ button.secondary:hover {
   text-transform: uppercase;
 }
 
-/* ---- Survival scoreboard ---- */
+/* ---- Score / misses display ---- */
 #scoreboard {
   display: flex;
   gap: 12px;
@@ -204,7 +210,7 @@ button.secondary:hover {
 
 #scoreboard span {
   font-family: "Fredoka", sans-serif;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 16px;
   padding: 8px 18px;
   border: var(--border);
@@ -213,11 +219,11 @@ button.secondary:hover {
   background: var(--paper);
 }
 
-.score-correct {
+.score-display {
   color: var(--good);
 }
 
-.score-incorrect {
+.score-misses {
   color: var(--bad);
 }
 
@@ -388,13 +394,13 @@ textarea#share-text {
 }
 
 /* ---- Leaderboard ---- */
-#leaderboard-list {
+.leaderboard-list {
   list-style: none;
   padding: 0;
   counter-reset: rank;
 }
 
-#leaderboard-list li {
+.leaderboard-list li {
   counter-increment: rank;
   background: var(--paper);
   border: 2px solid var(--ink);
@@ -406,7 +412,7 @@ textarea#share-text {
   position: relative;
 }
 
-#leaderboard-list li::before {
+.leaderboard-list li::before {
   content: counter(rank);
   position: absolute;
   left: 12px;
@@ -424,9 +430,29 @@ textarea#share-text {
   font-family: "Fredoka", sans-serif;
 }
 
-#leaderboard-list li:nth-child(1)::before { background: var(--sun); color: var(--ink); }
-#leaderboard-list li:nth-child(2)::before { background: #cbd5e1; color: var(--ink); }
-#leaderboard-list li:nth-child(3)::before { background: #fdba74; color: var(--ink); }
+.leaderboard-list li:nth-child(1)::before { background: var(--sun); color: var(--ink); }
+.leaderboard-list li:nth-child(2)::before { background: #cbd5e1; color: var(--ink); }
+.leaderboard-list li:nth-child(3)::before { background: #fdba74; color: var(--ink); }
+
+#results-leaderboard {
+  margin-top: 18px;
+}
+
+#results-leaderboard h3 {
+  font-family: "Fredoka", sans-serif;
+  margin-bottom: 10px;
+}
+
+#results-breakdown-panel {
+  margin-top: 18px;
+}
+
+#results-breakdown-panel > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-family: "Fredoka", sans-serif;
+  padding: 6px 0;
+}
 
 /* ---- Sticky footer ---- */
 #site-footer {

@@ -37,8 +37,8 @@
 
       <section id="view-quiz" class="view" hidden>
         <div id="scoreboard">
-          <span class="score-correct" id="score-correct">✓ 0</span>
-          <span class="score-incorrect" id="score-incorrect">✗ 0 / 5</span>
+          <span class="score-display" id="score-display">Score: 0</span>
+          <span class="score-misses" id="score-misses">Misses: 0 / 5</span>
         </div>
         <form id="quiz-form"></form>
         <div id="answer-feedback" role="status" hidden></div>
@@ -50,7 +50,6 @@
         <h2 id="results-score"></h2>
         <p id="results-subtitle"></p>
         <p id="results-comparison"></p>
-        <div id="results-breakdown"></div>
 
         <div id="leaderboard-submit">
           <input id="nickname-input" maxlength="20" placeholder="Enter a nickname" />
@@ -58,19 +57,28 @@
           <p id="leaderboard-submit-status"></p>
         </div>
 
+        <div id="results-leaderboard">
+          <h3>Leaderboard</h3>
+          <ol id="results-leaderboard-list" class="leaderboard-list"></ol>
+        </div>
+
+        <details id="results-breakdown-panel">
+          <summary>Review your answers</summary>
+          <div id="results-breakdown"></div>
+        </details>
+
         <div id="share-panel">
           <textarea id="share-text" readonly></textarea>
           <button id="copy-share-btn">Copy share text</button>
           <a id="share-image-link" target="_blank" rel="noopener">View share image</a>
         </div>
 
-        <button id="results-view-leaderboard-btn" class="secondary">View leaderboard</button>
         <button id="retake-quiz-btn" class="secondary">Take another quiz</button>
       </section>
 
       <section id="view-leaderboard" class="view" hidden>
         <h2>Human Leaderboard</h2>
-        <ol id="leaderboard-list"></ol>
+        <ol id="leaderboard-list" class="leaderboard-list"></ol>
         <button id="leaderboard-back-btn" class="secondary">Back</button>
       </section>
     </main>

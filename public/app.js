@@ -5,11 +5,11 @@ const views = {
   leaderboard: document.getElementById("view-leaderboard"),
 };
 
-const MAX_INCORRECT = 5;
+const MAX_INCORRECT = 5; // the run ends when the player misses this many
 
 let currentQuiz = null; // { token, questions }
 let currentResult = null; // { comparison, resultToken, score, total }
-// Survival run state, reset by loadQuiz().
+// Run state, reset by loadQuiz().
 let run = null; // { index, answers, correct, incorrect }
 
 function showView(name) {
@@ -36,10 +36,10 @@ async function loadQuiz() {
 }
 
 function updateScoreboard() {
-  document.getElementById("score-correct").textContent = `✓ ${run.correct}`;
+  document.getElementById("score-display").textContent = `Score: ${run.correct}`;
   document.getElementById(
-    "score-incorrect"
-  ).textContent = `✗ ${run.incorrect} / ${MAX_INCORRECT}`;
+    "score-misses"
+  ).textContent = `Misses: ${run.incorrect} / ${MAX_INCORRECT}`;
 }
 
 // Render the single current question with fresh, selectable choices.
@@ -115,13 +115,21 @@ async function submitAnswer() {
   updateScoreboard();
   revealAnswer(q, answer, correct, correctAnswer);
 
+  // The run ends on the 5th miss (or if the question pool is exhausted).
+  // Correct answers never end it, so the score keeps climbing past 5.
   const gameOver = run.incorrect >= MAX_INCORRECT || run.index + 1 >= currentQuiz.questions.length;
-  const submitBtn = document.getElementById("submit-answer-btn");
+  document.getElementById("submit-answer-btn").hidden = true;
   const nextBtn = document.getElementById("next-question-btn");
-  submitBtn.hidden = true;
-  nextBtn.hidden = false;
-  nextBtn.textContent = gameOver ? "See your results" : "Next question";
-  nextBtn.dataset.gameOver = gameOver ? "yes" : "no";
+
+  if (gameOver) {
+    // No "next question" on game over — go straight to the game-over screen
+    // with the leaderboard entry form and standings.
+    nextBtn.hidden = true;
+    await finishQuiz();
+  } else {
+    nextBtn.hidden = false;
+    nextBtn.textContent = "Next question";
+  }
 }
 
 // Lock the choices and mark the chosen and correct rows after answering.
@@ -145,11 +153,7 @@ function revealAnswer(q, answer, correct, correctAnswer) {
   feedback.hidden = false;
 }
 
-async function advanceQuestion() {
-  if (document.getElementById("next-question-btn").dataset.gameOver === "yes") {
-    await finishQuiz();
-    return;
-  }
+function advanceQuestion() {
   run.index += 1;
   renderCurrentQuestion();
 }
@@ -162,18 +166,20 @@ async function finishQuiz() {
   });
   currentResult = await res.json();
   renderResults();
+  await loadLeaderboardInto("results-leaderboard-list");
   showView("results");
 }
 
 function renderResults() {
   document.getElementById(
     "results-score"
-  ).textContent = `You got ${currentResult.score} correct!`;
+  ).textContent = `Score: ${currentResult.score}`;
 
-  const outOfQuestions = currentResult.total - currentResult.score < MAX_INCORRECT;
-  document.getElementById("results-subtitle").textContent = outOfQuestions
-    ? `You cleared all ${currentResult.total} questions without ${MAX_INCORRECT} strikes — incredible.`
-    : `You answered ${currentResult.score} correctly before your ${MAX_INCORRECT} strikes ran out.`;
+  const missed = currentResult.total - currentResult.score;
+  document.getElementById("results-subtitle").textContent =
+    missed >= MAX_INCORRECT
+      ? `You answered ${currentResult.score} correctly before missing ${MAX_INCORRECT}. These are brutal — the bots struggle too.`
+      : `You cleared all ${currentResult.total} questions with ${currentResult.score} correct — incredible.`;
 
   const pct = currentResult.comparison.outperformPercent;
   const comparisonText =
@@ -233,9 +239,10 @@ function renderResults() {
   }
 
   const shareUrl = `${location.origin}/?r=${encodeURIComponent(currentResult.resultToken)}`;
+  const plural = currentResult.score === 1 ? "" : "s";
   document.getElementById(
     "share-text"
-  ).value = `I scored ${currentResult.score}/${currentResult.total} on Humanity's Last Exam. Can you beat LLMs? ${shareUrl}`;
+  ).value = `I got ${currentResult.score} question${plural} right on Humanity's Last Exam before missing ${MAX_INCORRECT}. Can you beat LLMs? ${shareUrl}`;
   document.getElementById("share-image-link").href = `/api/share/${currentResult.resultToken}.png`;
   document.getElementById("leaderboard-submit-status").textContent = "";
   document.getElementById("nickname-input").value = "";
@@ -250,18 +257,25 @@ async function addToLeaderboard() {
   });
   const status = document.getElementById("leaderboard-submit-status");
   status.textContent = res.ok ? "Added to the leaderboard!" : "Could not submit — try retaking the quiz.";
+  // Refresh the standings shown on the game-over screen to include the entry.
+  if (res.ok) await loadLeaderboardInto("results-leaderboard-list");
 }
 
-async function loadLeaderboard() {
+// Fetch the leaderboard and render it into the given <ol> by id.
+async function loadLeaderboardInto(listId) {
   const res = await fetch("/api/leaderboard");
   const { entries } = await res.json();
-  const list = document.getElementById("leaderboard-list");
+  const list = document.getElementById(listId);
   list.innerHTML = "";
   for (const entry of entries) {
     const item = document.createElement("li");
-    item.textContent = `${entry.nickname} — ${entry.score}/${entry.total}`;
+    item.textContent = `${entry.nickname} — ${entry.score} correct`;
     list.appendChild(item);
   }
+}
+
+async function loadLeaderboard() {
+  await loadLeaderboardInto("leaderboard-list");
   showView("leaderboard");
 }
 
@@ -276,7 +290,6 @@ document.getElementById("submit-answer-btn").addEventListener("click", submitAns
 document.getElementById("next-question-btn").addEventListener("click", advanceQuestion);
 document.getElementById("add-to-leaderboard-btn").addEventListener("click", addToLeaderboard);
 document.getElementById("copy-share-btn").addEventListener("click", copyShareText);
-document.getElementById("results-view-leaderboard-btn").addEventListener("click", loadLeaderboard);
 document.getElementById("retake-quiz-btn").addEventListener("click", loadQuiz);
 document.getElementById("leaderboard-back-btn").addEventListener("click", () => showView("home"));
 

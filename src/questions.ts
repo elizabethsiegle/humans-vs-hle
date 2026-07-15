@@ -3,10 +3,10 @@ import type { Question, QuestionWithAnswer } from "./types";
 
 const ALL_QUESTIONS = raw as QuestionWithAnswer[];
 const QUIZ_SIZE = 10;
-// The survival quiz runs until the player gets 5 questions wrong, so it can
-// span many more than 10 questions. Serve a deep, category-diverse ordering
-// up front; a player who clears the whole set simply wins by exhaustion.
-export const SURVIVAL_SIZE = 30;
+// The quiz runs one question at a time until the player reaches the target
+// number of correct answers (or the pool runs out), so it can span many more
+// than 10 questions. Serve a deep, category-diverse ordering up front.
+export const QUIZ_POOL_SIZE = 30;
 const CHOICE_LETTERS = "ABCDEFGHIJ".split("");
 
 export function shuffle<T>(items: T[], rng: () => number = Math.random): T[] {
