@@ -3,7 +3,11 @@
 Can you beat LLMs on Humanity's Last Exam? A 10-question multiple-choice quiz
 built from real [HLE](https://agi.safe.ai/) questions, with a simulated
 comparison against real frontier-model benchmark accuracy and a persistent
-human leaderboard. Runs entirely on Cloudflare Workers.
+human leaderboard. Hosted on Cloudflare Workers, leaderboard maintained with durable objects.
+
+Check it out on [Entire here](https://entire.io/gh/elizabethsiegle/humans-vs-hle/).
+
+Entire captured the prompts, decisions, and reasoning behind this Opus 4.8-generated code and attaching it to my commits in git so the "why" behind the code won't get lost. Get on the waitlist now!
 
 ## Local development
 
@@ -33,7 +37,7 @@ npm run deploy
 ## Regenerating the question bank
 
 The question bank in `src/questions.json` is curated offline from the gated
-`cais/hle` Hugging Face dataset — the deployed Worker never calls Hugging
+`cais/hle` Hugging Face dataset: the deployed Worker never calls Hugging
 Face or agi.safe.ai at request time. To refresh it:
 
 1. Accept the dataset terms at https://huggingface.co/datasets/cais/hle
