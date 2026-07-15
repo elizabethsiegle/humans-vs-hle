@@ -1,0 +1,29 @@
+/impeccable init
+
+---
+
+/impeccable polish the main page
+
+---
+
+/impeccable audit
+
+---
+
+/impeccable document
+
+---
+
+/impeccable typeset
+
+---
+
+a and b
+
+---
+
+push and deploy
+
+---
+
+how are the questions received? include that in the readme

@@ -1,0 +1,218 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "869d164e8244",
+  "session_id": "b9784efd-1482-491e-b241-64f40d77bbc5",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-15T22:39:50.711054Z",
+  "branch": "display-quiz-questions-and-also-benchmark-questi",
+  "checkpoints_count": 5,
+  "save_step_count": 4,
+  "files_touched": [
+    "README.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-4-8",
+  "turn_id": "73f9901c780f",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 2464,
+    "cache_creation_tokens": 2030439,
+    "cache_read_tokens": 97425668,
+    "output_tokens": 366348,
+    "api_call_count": 360
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-impeccable-2026-07-15T21:29:47.936668Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "impeccable"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "61b45d8e17d5",
+      "timestamp": "2026-07-15T21:29:47.936668Z",
+      "native": {
+        "command": "/impeccable"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/impeccable",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-impeccable-2026-07-15T21:50:37.228898Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "impeccable"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "9bb7a381932c",
+      "timestamp": "2026-07-15T21:50:37.228898Z",
+      "native": {
+        "command": "/impeccable"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/impeccable",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-impeccable-2026-07-15T21:58:57.812713Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "impeccable"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "b250b6ce2763",
+      "timestamp": "2026-07-15T21:58:57.812713Z",
+      "native": {
+        "command": "/impeccable"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/impeccable",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-impeccable-2026-07-15T22:04:00.49006Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "impeccable"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "9fc2e0fa020e",
+      "timestamp": "2026-07-15T22:04:00.49006Z",
+      "native": {
+        "command": "/impeccable"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/impeccable",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "prompt-skill-claude-code-impeccable-2026-07-15T22:12:12.665941Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "impeccable"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "c192c53ffd6b",
+      "timestamp": "2026-07-15T22:12:12.665941Z",
+      "native": {
+        "command": "/impeccable"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/impeccable",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_014qd1NuoYQ3JyYPUby2QGgo",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "run"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "73f9901c780f",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 322,
+        "end": 323,
+        "entry_ids": [
+          "38d33587-8c73-452d-a4a0-064677ee3f1f"
+        ],
+        "tool_use_id": "toolu_014qd1NuoYQ3JyYPUby2QGgo"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_014qd1NuoYQ3JyYPUby2QGgo"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: run",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 59
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-07-15T22:39:50.533975Z",
+    "agent_lines": 25,
+    "agent_removed": 0,
+    "human_added": 0,
+    "human_modified": 1,
+    "human_removed": 0,
+    "total_committed": 26,
+    "total_lines_changed": 26,
+    "agent_percentage": 96.15384615384616,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 21,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 20,
+        ".impeccable/hook.cache.json": 1
+      }
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 22,
+      "user_lines_removed": 1,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 20,
+        ".impeccable/hook.cache.json": 1,
+        "README.md": 1
+      },
+      "user_removed_per_file": {
+        "README.md": 1
+      }
+    },
+    {
+      "checkpoint_number": 4,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
