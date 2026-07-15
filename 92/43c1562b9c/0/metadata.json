@@ -1,0 +1,101 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "9243c1562b9c",
+  "session_id": "739a3716-a9fd-47f2-8ce1-054527e0254b",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-15T06:58:32.686432Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    "README.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5",
+  "turn_id": "c9dae3583912",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 19648,
+    "cache_read_tokens": 170609,
+    "output_tokens": 1301,
+    "api_call_count": 4
+  },
+  "session_metrics": {
+    "turn_count": 1
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-07-15T06:58:32.681337Z",
+    "agent_lines": 0,
+    "agent_removed": 0,
+    "human_added": 0,
+    "human_modified": 1,
+    "human_removed": 2,
+    "total_committed": 0,
+    "total_lines_changed": 3,
+    "agent_percentage": 0,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 14126,
+      "user_lines_removed": 8,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 20,
+        ".claude/worktrees/readme/.claude/settings.json": 84,
+        ".claude/worktrees/readme/.claude/settings.local.json": 20,
+        ".claude/worktrees/readme/.codex/config.toml": 3,
+        ".claude/worktrees/readme/.codex/hooks.json": 52,
+        ".claude/worktrees/readme/.cursor/hooks.json": 40,
+        ".claude/worktrees/readme/.dev.vars.example": 2,
+        ".claude/worktrees/readme/.factory/settings.json": 90,
+        ".claude/worktrees/readme/.gemini/settings.json": 141,
+        ".claude/worktrees/readme/.github/hooks/entire.json": 61,
+        ".claude/worktrees/readme/.gitignore": 7,
+        ".claude/worktrees/readme/.npmrc": 1,
+        ".claude/worktrees/readme/.opencode/plugins/entire.ts": 267,
+        ".claude/worktrees/readme/.pi/extensions/entire/index.ts": 127,
+        ".claude/worktrees/readme/README.md": 81,
+        ".claude/worktrees/readme/docs/superpowers/plans/2026-07-14-humans-vs-hle.md": 2103,
+        ".claude/worktrees/readme/docs/superpowers/specs/2026-07-14-humans-vs-hle-design.md": 154,
+        ".claude/worktrees/readme/package-lock.json": 4264,
+        ".claude/worktrees/readme/package.json": 22,
+        ".claude/worktrees/readme/public/app.js": 233,
+        ".claude/worktrees/readme/public/index.html": 83,
+        ".claude/worktrees/readme/public/styles.css": 390,
+        ".claude/worktrees/readme/scripts/build-questions.py": 91,
+        ".claude/worktrees/readme/src/env.ts": 8,
+        ".claude/worktrees/readme/src/index.ts": 140,
+        ".claude/worktrees/readme/src/leaderboardDO.ts": 45,
+        ".claude/worktrees/readme/src/models.ts": 17,
+        ".claude/worktrees/readme/src/questions.json": 4684,
+        ".claude/worktrees/readme/src/questions.ts": 76,
+        ".claude/worktrees/readme/src/quiz.ts": 67,
+        ".claude/worktrees/readme/src/shareImage.ts": 30,
+        ".claude/worktrees/readme/src/token.ts": 95,
+        ".claude/worktrees/readme/src/types.ts": 23,
+        ".claude/worktrees/readme/test/api.test.ts": 150,
+        ".claude/worktrees/readme/test/env.d.ts": 7,
+        ".claude/worktrees/readme/test/leaderboardDO.test.ts": 39,
+        ".claude/worktrees/readme/test/questions-data.test.ts": 47,
+        ".claude/worktrees/readme/test/questions.test.ts": 106,
+        ".claude/worktrees/readme/test/quiz.test.ts": 78,
+        ".claude/worktrees/readme/test/shareImage.test.ts": 19,
+        ".claude/worktrees/readme/test/smoke.test.ts": 11,
+        ".claude/worktrees/readme/test/token.test.ts": 79,
+        ".claude/worktrees/readme/tsconfig.json": 15,
+        ".claude/worktrees/readme/vitest.config.ts": 19,
+        ".claude/worktrees/readme/wrangler.jsonc": 23,
+        "README.md": 6,
+        "public/index.html": 6
+      },
+      "user_removed_per_file": {
+        "README.md": 2,
+        "public/index.html": 6
+      }
+    }
+  ]
+}
