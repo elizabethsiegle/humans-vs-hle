@@ -1,6 +1,6 @@
 # Humans vs LLMs: Humanity's Last Exam
 
-Can you beat LLMs on Humanity's Last Exam? A 10-question multiple-choice quiz
+Can you beat LLMs on Humanity's Last Exam? (Probably not.) A 10-question multiple-choice quiz
 built from real [HLE](https://agi.safe.ai/) questions, with a simulated
 comparison against real frontier-model benchmark accuracy and a persistent
 human leaderboard. Hosted on Cloudflare Workers, leaderboard maintained with durable objects.
@@ -33,6 +33,32 @@ wrangler secret put QUIZ_TOKEN_KEY        # paste an `openssl rand -base64 32` v
 wrangler secret put RESULT_TOKEN_SECRET   # paste a different `openssl rand -base64 32` value
 npm run deploy
 ```
+
+## How questions are served
+
+Questions are baked in at build time and served from the Worker, so the deployed
+app never calls Hugging Face or agi.safe.ai at req time.
+
+1. **Curated offline** into `src/questions.json` (140 plain-text multiple-choice
+   questions) by `scripts/build-questions.py` — see [Regenerating the question
+   bank](#regenerating-the-question-bank).
+2. **Bundled into the Worker**: `src/questions.ts` imports `questions.json`
+   directly, so the bank ships inside the Worker bundle — no database, no
+   external fetch.
+3. **Served to the browser** through a small API (`src/index.ts`), with the
+   correct answers kept server-side the whole time:
+   - `GET /api/quiz/new` — picks a category-diverse pool (`QUIZ_POOL_SIZE`, 30),
+     shuffles each question's choices and re-letters them A, B, C…, strips the
+     correct answers, and returns the questions plus an **encrypted answer-key
+     token** (AES-GCM, `QUIZ_TOKEN_KEY`). The answers never reach the client.
+   - `POST /api/quiz/answer` — `{ token, id, answer }`; the Worker decrypts the
+     token to grade that one question and returns `{ correct, correctAnswer }`
+     for instant feedback.
+   - `POST /api/quiz/submit` — grades the questions actually answered against the
+     token and returns an HMAC-signed result token (`RESULT_TOKEN_SECRET`) used
+     for the leaderboard and share image, so scores can't be forged client-side.
+   - `GET /api/questions` — the full 140-question bank (answers stripped) that
+     powers the `/questions` browse page.
 
 ## Regenerating the question bank
 

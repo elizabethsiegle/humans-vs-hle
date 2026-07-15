@@ -34,35 +34,23 @@ async function init() {
   intro.innerHTML = "";
   intro.append(
     document.createTextNode(
-      `These are the ${questions.length} multiple-choice questions the quiz draws from — a curated, plain-text slice of the ${benchmarkTotal.toLocaleString()}-question Humanity's Last Exam benchmark. Want the rest? `
+      `Here's the full study guide: all ${questions.length} questions on the Adult SAT™. They're pulled from Humanity's Last Exam — the benchmark so brutal that today's frontier AIs still bomb it. Think you can do better? (You can't. Nobody can. That's the bit.) Want ${(benchmarkTotal - questions.length).toLocaleString()} more ways to feel humbled? `
     )
   );
   const link = document.createElement("a");
   link.href = HLE_URL;
   link.target = "_blank";
   link.rel = "noopener";
-  link.textContent = "See the full benchmark at lastexam.ai ↗";
+  link.textContent = `See all ${benchmarkTotal.toLocaleString()} benchmark questions at lastexam.ai ↗`;
   intro.append(link);
 
   const byCategory = new Map();
   for (const q of questions) byCategory.set(q.category, (byCategory.get(q.category) ?? 0) + 1);
 
-  const stats = document.getElementById("bank-stats");
-  stats.hidden = false;
-  stats.append(pill(`${questions.length} quiz questions`, "quiz"));
-  stats.append(pill(`${benchmarkTotal.toLocaleString()} in the benchmark`, "benchmark"));
-
   renderCategoryChips(byCategory);
 
   document.getElementById("bank-search").addEventListener("input", render);
   render();
-}
-
-function pill(text, kind) {
-  const el = document.createElement("span");
-  el.className = `bank-pill bank-pill-${kind}`;
-  el.textContent = text;
-  return el;
 }
 
 // Clickable, color-coded category filters (plus an "All" chip).
@@ -128,7 +116,6 @@ function render() {
   for (const [i, q] of rows.entries()) {
     const card = document.createElement("details");
     card.className = "qcard";
-    card.style.setProperty("--cat-color", categoryColor(q.category));
 
     const summary = document.createElement("summary");
 
