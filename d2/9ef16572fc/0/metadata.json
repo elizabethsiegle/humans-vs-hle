@@ -1,0 +1,125 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "d29ef16572fc",
+  "session_id": "b9784efd-1482-491e-b241-64f40d77bbc5",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-15T19:40:02.709697Z",
+  "branch": "display-quiz-questions-and-also-benchmark-questi",
+  "checkpoints_count": 9,
+  "save_step_count": 4,
+  "files_touched": [
+    "public/index.html",
+    "public/questions.html",
+    "public/questions.js",
+    "public/styles.css"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-4-8",
+  "turn_id": "d55b597a11ec",
+  "checkpoint_transcript_start": 1177,
+  "transcript_lines_at_start": 1177,
+  "compact_transcript_start": 285,
+  "token_usage": {
+    "input_tokens": 61,
+    "cache_creation_tokens": 327382,
+    "cache_read_tokens": 10687763,
+    "output_tokens": 19192,
+    "api_call_count": 33
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_014qd1NuoYQ3JyYPUby2QGgo",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "run"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "d55b597a11ec",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 322,
+        "end": 323,
+        "entry_ids": [
+          "38d33587-8c73-452d-a4a0-064677ee3f1f"
+        ],
+        "tool_use_id": "toolu_014qd1NuoYQ3JyYPUby2QGgo"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_014qd1NuoYQ3JyYPUby2QGgo"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: run",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 40
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-07-15T19:40:02.591166Z",
+    "agent_lines": 32,
+    "agent_removed": 51,
+    "human_added": 0,
+    "human_modified": 4,
+    "human_removed": 0,
+    "total_committed": 36,
+    "total_lines_changed": 87,
+    "agent_percentage": 95.40229885057471,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 20,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 20
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 21,
+      "user_lines_removed": 1,
+      "agent_lines_added": 32,
+      "agent_lines_removed": 7,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 20,
+        "public/index.html": 1
+      },
+      "user_removed_per_file": {
+        "public/index.html": 1
+      }
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 23,
+      "user_lines_removed": 3,
+      "agent_lines_added": 33,
+      "agent_lines_removed": 48,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 20,
+        "public/index.html": 3
+      },
+      "user_removed_per_file": {
+        "public/index.html": 3
+      }
+    },
+    {
+      "checkpoint_number": 4,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
