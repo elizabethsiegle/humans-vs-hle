@@ -41,6 +41,39 @@ Face or agi.safe.ai at request time. To refresh it:
 3. `pip3 install -U datasets`
 4. `python3 scripts/build-questions.py`
 
+## Data source & citation
+
+All quiz questions, answer choices, and correct answers are taken **verbatim**
+from the [Humanity's Last Exam](https://huggingface.co/datasets/cais/hle) (HLE)
+benchmark by the Center for AI Safety & Scale AI (MIT license). The build
+script only filters to text-only multiple-choice questions and splits each
+row's `question` field into a stem + parsed choices — the wording, options,
+and answers are unchanged. Each question retains its HLE `id` and `author_name`
+for attribution (surfaced per-question in the results view).
+
+To cite the benchmark:
+
+```bibtex
+@article{phan2025lastexam,
+      title = {A benchmark of expert-level academic questions to assess {AI} capabilities},
+      author = {{Center for AI Safety} and {Scale AI} and {HLE Contributors Consortium}},
+      journal = {Nature},
+      volume = {649},
+      pages = {1139--1146},
+      year = {2026},
+      doi = {10.1038/s41586-025-09962-4},
+      eprint = {2501.14249},
+      archivePrefix = {arXiv},
+      primaryClass = {cs.LG},
+      url = {https://arxiv.org/abs/2501.14249}
+}
+```
+
+To cite an individual question, reference its HLE `id` (and `author_name` where
+present) together with the dataset above — e.g. *"HLE question
+`66fcfe789608881c6aecde88`, contributed by Mohammad M, Humanity's Last Exam
+(cais/hle)."*
+
 ## Refreshing model comparison figures
 
 `src/models.ts` stores each model's published overall HLE accuracy, sourced

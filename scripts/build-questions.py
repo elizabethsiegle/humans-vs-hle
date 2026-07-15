@@ -65,6 +65,7 @@ def build():
                 "question": stem,
                 "choices": choices,
                 "answer": row["answer"],
+                "author": (row["author_name"] or "").strip(),
             }
         )
 

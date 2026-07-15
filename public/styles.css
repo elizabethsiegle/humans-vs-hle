@@ -30,7 +30,7 @@ body {
 main {
   max-width: 660px;
   margin: 0 auto;
-  padding: 28px 20px 80px;
+  padding: 28px 20px 104px;
 }
 
 .view[hidden] {
@@ -219,6 +219,20 @@ button.secondary:hover {
   font-weight: 500;
 }
 
+.attribution {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.attribution:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
 /* ---- Submit warning + unanswered highlight ---- */
 #quiz-warning {
   margin-top: 16px;
@@ -320,14 +334,23 @@ textarea#share-text {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 11px 16px;
+  padding: 9px 16px;
   text-align: center;
   font-family: "Fredoka", sans-serif;
-  font-size: 14px;
   font-weight: 500;
   background: var(--ink);
   color: #fff;
   border-top: 3px solid var(--primary);
+}
+
+.footer-line {
+  font-size: 14px;
+}
+
+.footer-credit {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 2px;
 }
 
 #site-footer a {

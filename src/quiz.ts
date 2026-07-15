@@ -9,6 +9,7 @@ export interface GradedQuestion {
   yourAnswer: string | null;
   correctAnswer: string;
   correct: boolean;
+  author?: string;
 }
 
 export interface GradeResult {
@@ -33,6 +34,7 @@ export function gradeQuiz(
       yourAnswer,
       correctAnswer,
       correct: yourAnswer === correctAnswer,
+      author: q.author,
     };
   });
   const score = graded.filter((g) => g.correct).length;
