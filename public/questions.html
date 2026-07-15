@@ -28,26 +28,13 @@
             placeholder="Search questions, categories, authors…"
             autocomplete="off"
           />
-          <select id="bank-category" aria-label="Filter by category">
-            <option value="">All categories</option>
-          </select>
         </div>
+
+        <div id="bank-categories" class="bank-categories" aria-label="Filter by category"></div>
 
         <p id="bank-count" class="bank-count"></p>
 
-        <div class="bank-table-wrap">
-          <table id="bank-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Category</th>
-                <th>Question</th>
-                <th>Author</th>
-              </tr>
-            </thead>
-            <tbody id="bank-tbody"></tbody>
-          </table>
-        </div>
+        <div id="bank-list" class="bank-list"></div>
         <p id="bank-empty" class="bank-empty" hidden>No questions match your search.</p>
       </section>
     </main>
