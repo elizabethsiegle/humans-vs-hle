@@ -1,0 +1,26 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "e51cec2becec",
+  "strategy": "manual-commit",
+  "branch": "display-quiz-questions-and-also-benchmark-questi",
+  "checkpoints_count": 5,
+  "files_touched": [
+    "public/index.html"
+  ],
+  "sessions": [
+    {
+      "metadata": "/e5/1cec2becec/0/metadata.json",
+      "transcript": "/e5/1cec2becec/0/full.jsonl",
+      "compact_transcript": "/e5/1cec2becec/0/transcript.jsonl",
+      "content_hash": "/e5/1cec2becec/0/content_hash.txt",
+      "prompt": "/e5/1cec2becec/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 17,
+    "cache_creation_tokens": 5424,
+    "cache_read_tokens": 3140481,
+    "output_tokens": 4624,
+    "api_call_count": 9
+  }
+}
