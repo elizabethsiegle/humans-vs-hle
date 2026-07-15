@@ -40,7 +40,9 @@
 
 **Interfaces:**
 - Produces: `Env` interface (`src/env.ts`) — `{ ASSETS: Fetcher; LEADERBOARD: DurableObjectNamespace<LeaderboardDO>; QUIZ_TOKEN_KEY: string; RESULT_TOKEN_SECRET: string }` (the `LeaderboardDO` type import is added in Task 6; for now it can reference a not-yet-defined type via `import type`, which TypeScript resolves lazily — this file is edited again in Task 6).
-- Produces: a working `wrangler dev` / `wrangler deploy` setup and the project's single Hono `app` instance in `src/index.ts`, which every later task adds routes to.
+- Produces: a working `wrangler dev` / `wrangler deploy` setup and the project's single Hono `app` instance in `src/index.ts`, with a catch-all route (`app.get("*", ...)`) that every later task's more specific routes must be registered *before* (Hono resolves overlapping routes by registration order for this router setup — specific routes first, catch-all last).
+
+Note: `wrangler.jsonc`'s Durable Object binding and migration are **not** added in this task — they're added in Task 6, alongside the `LeaderboardDO` class itself. Configuring a DO binding before its class is exported breaks `wrangler dev`/`wrangler types` immediately (Wrangler validates the binding's class exists in the entry file), so introducing the binding and the class together in Task 6 avoids a broken intermediate state.
 
 - [ ] **Step 1: Create `package.json`**
 
@@ -86,23 +88,17 @@ Expected: installs succeed, `node_modules/` and `package-lock.json` created.
     "directory": "./public/",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/"]
+    "run_worker_first": true
   },
-  "durable_objects": {
-    "bindings": [
-      { "name": "LEADERBOARD", "class_name": "LeaderboardDO" }
-    ]
-  },
-  "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["LeaderboardDO"] }
-  ],
   "observability": {
     "enabled": true
   }
 }
 ```
 
-Note: the `LeaderboardDO` class doesn't exist until Task 6. `wrangler dev`/tests in this task will not yet instantiate it (no route calls it), so this is safe to configure now — Task 6 adds the actual class and exports it from `src/index.ts`.
+Note: `run_worker_first: true` (a boolean, not an array of path patterns) routes every request through the Worker first — this is required because `@cloudflare/vitest-pool-workers` bundles its own older internal Wrangler (3.114.1) whose config schema only accepts a boolean for `run_worker_first`, not the array-of-patterns form newer Wrangler versions support. Since `wrangler.jsonc` is read by both the real Wrangler CLI and the test pool, it must satisfy the older schema. This means `src/index.ts`'s catch-all route (Step 11 below) is what proxies non-API paths to static assets — the platform is no longer doing that routing selectively at the edge.
+
+The `durable_objects` binding and `migrations` block are intentionally **not** in this config yet — see the Interfaces note above. Task 6 adds them.
 
 - [ ] **Step 4: Create `tsconfig.json`**
 
@@ -195,13 +191,15 @@ This will fail to typecheck until Task 6 creates `src/leaderboardDO.ts` — that
 
 - [ ] **Step 11: Create `src/index.ts` with a minimal Hono app**
 
+Because `run_worker_first: true` routes every request through the Worker (see the `wrangler.jsonc` note above), this catch-all route is what serves static assets like `/styles.css` and `/app.js` once Task 9 adds them — Task 8 will later insert `/api/*` routes above this catch-all (registered earlier in the file, since Hono resolves overlapping routes in registration order and the catch-all must stay last):
+
 ```typescript
 import { Hono } from "hono";
 import type { Env } from "./env";
 
 export const app = new Hono<{ Bindings: Env }>();
 
-app.get("/", async (c) => {
+app.get("*", async (c) => {
   return c.env.ASSETS.fetch(c.req.raw);
 });
 
@@ -1070,6 +1068,7 @@ git commit -m "Add AES-GCM answer-key encryption and HMAC result signing"
 **Files:**
 - Create: `src/leaderboardDO.ts`
 - Modify: `src/index.ts` (export `LeaderboardDO` so Wrangler can find the class)
+- Modify: `wrangler.jsonc` (add the Durable Object binding and migration — deferred from Task 1 so the binding is only ever configured alongside the class it points to)
 - Test: `test/leaderboardDO.test.ts`
 
 **Interfaces:**
@@ -1185,15 +1184,35 @@ Modify `src/index.ts` (add near the top, keep the existing `app` code below it):
 export { LeaderboardDO } from "./leaderboardDO";
 ```
 
-- [ ] **Step 5: Run tests to verify they pass**
+- [ ] **Step 5: Add the Durable Object binding and migration to `wrangler.jsonc`**
+
+Modify `wrangler.jsonc`, adding these two top-level fields (keep every existing field from Task 1 — `name`, `main`, `compatibility_date`, `assets`, `observability` — unchanged):
+
+```jsonc
+  "durable_objects": {
+    "bindings": [
+      { "name": "LEADERBOARD", "class_name": "LeaderboardDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["LeaderboardDO"] }
+  ],
+```
+
+- [ ] **Step 6: Run tests to verify they pass**
 
 Run: `npm run test`
 Expected: PASS — all tests in `test/leaderboardDO.test.ts` plus every prior test file.
 
-- [ ] **Step 6: Commit**
+- [ ] **Step 7: Verify `wrangler dev` boots with the new binding**
+
+Run: `npm run dev` (then stop it after confirming it starts, e.g. with Ctrl+C, or run with a short timeout)
+Expected: Wrangler starts without config errors (no "class not found" or binding-resolution errors).
+
+- [ ] **Step 8: Commit**
 
 ```bash
-git add src/leaderboardDO.ts src/index.ts test/leaderboardDO.test.ts
+git add src/leaderboardDO.ts src/index.ts wrangler.jsonc test/leaderboardDO.test.ts
 git commit -m "Add LeaderboardDO with score-ranked, date-tiebroken storage"
 ```
 
@@ -1298,7 +1317,7 @@ git commit -m "Add server-rendered PNG share card via workers-og"
 
 **Interfaces:**
 - Consumes: `pickQuizQuestions`, `stripAnswers`, `getQuestionsById` (Task 3); `gradeQuiz`, `simulateModelComparison` (Task 4); `importAesKey`, `encryptAnswerKey`, `decryptAnswerKey`, `importHmacKey`, `signResult`, `verifyResult` (Task 5); `LeaderboardDO` binding (Task 6); `renderShareImage` (Task 7).
-- Produces: the full set of `/api/*` routes the frontend (Task 9) calls: `GET /api/quiz/new`, `POST /api/quiz/submit`, `POST /api/leaderboard`, `GET /api/leaderboard`, `GET /api/share/:token.png`; plus root-path `og:image`/`og:title` rewriting when `?r=<resultToken>` is present.
+- Produces: the full set of `/api/*` routes the frontend (Task 9) calls: `GET /api/quiz/new`, `POST /api/quiz/submit`, `POST /api/leaderboard`, `GET /api/leaderboard`, `GET /api/share/:token.png`; plus root-path `og:image`/`og:title` rewriting when `?r=<resultToken>` is present; plus a trailing catch-all replacing Task 1's placeholder catch-all, so Task 9's static assets (`styles.css`, `app.js`) keep working under `run_worker_first: true`.
 
 - [ ] **Step 1: Write the failing integration tests**
 
@@ -1597,6 +1616,13 @@ app.get("/", async (c) => {
       },
     })
     .transform(assetResponse);
+});
+
+// Catch-all: serves every other static asset (styles.css, app.js, etc.).
+// Must stay registered last — every /api/* route and the exact "/" route
+// above take precedence over this wildcard.
+app.get("*", async (c) => {
+  return c.env.ASSETS.fetch(c.req.raw);
 });
 
 export default app;

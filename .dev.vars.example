@@ -1,0 +1,2 @@
+QUIZ_TOKEN_KEY=base64-encoded-32-byte-key-generate-with-openssl-rand-base64-32
+RESULT_TOKEN_SECRET=base64-encoded-32-byte-key-generate-with-openssl-rand-base64-32
