@@ -54,6 +54,23 @@ describe("GET /api/quiz/new", () => {
   });
 });
 
+describe("GET /api/questions", () => {
+  it("returns the full quiz bank without answers, plus the benchmark total", async () => {
+    const res = await SELF.fetch("https://example.com/api/questions");
+    expect(res.status).toBe(200);
+    const body = await res.json<{
+      questions: Array<{ id: string; category: string; choices: unknown[] }>;
+      benchmarkTotal: number;
+    }>();
+    expect(body.questions.length).toBeGreaterThanOrEqual(100);
+    expect(body.benchmarkTotal).toBeGreaterThan(body.questions.length);
+    for (const q of body.questions) {
+      expect(q).not.toHaveProperty("answer");
+      expect(q.choices.length).toBeGreaterThanOrEqual(4);
+    }
+  });
+});
+
 describe("POST /api/quiz/answer", () => {
   it("returns whether a single answer is correct plus the correct letter", async () => {
     const quiz = await fetchNewQuiz();

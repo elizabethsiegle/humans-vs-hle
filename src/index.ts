@@ -1,7 +1,9 @@
 import { Hono } from "hono";
 import type { Env } from "./env";
 import {
+  HLE_BENCHMARK_TOTAL,
   QUIZ_POOL_SIZE,
+  getAllQuestions,
   getQuestionsById,
   pickQuizQuestions,
   stripAnswers,
@@ -56,6 +58,15 @@ app.post("/api/quiz/answer", async (c) => {
   return c.json({
     correct: body.answer === entry.answer,
     correctAnswer: entry.answer,
+  });
+});
+
+// Full quiz question bank (answers stripped) for the public browse page,
+// plus the benchmark total so the page can frame "140 of 2500".
+app.get("/api/questions", (c) => {
+  return c.json({
+    questions: getAllQuestions(),
+    benchmarkTotal: HLE_BENCHMARK_TOTAL,
   });
 });
 

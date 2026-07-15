@@ -225,7 +225,7 @@ function renderResults() {
 
     const cite = document.createElement("a");
     cite.className = "attribution";
-    cite.href = "https://huggingface.co/datasets/cais/hle";
+    cite.href = "https://lastexam.ai";
     cite.target = "_blank";
     cite.rel = "noopener";
     const shortId = q.id.length > 10 ? `${q.id.slice(0, 8)}…` : q.id;
