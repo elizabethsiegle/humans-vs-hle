@@ -1,0 +1,96 @@
+{
+  "cli_version": "0.8.1",
+  "checkpoint_id": "97df6346250f",
+  "session_id": "b9784efd-1482-491e-b241-64f40d77bbc5",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-15T16:44:00.53638Z",
+  "branch": "display-quiz-questions-and-also-benchmark-questi",
+  "checkpoints_count": 5,
+  "save_step_count": 2,
+  "files_touched": [
+    "public/questions.html",
+    "public/questions.js",
+    "public/styles.css"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-4-8",
+  "turn_id": "0ac643fb0ab0",
+  "checkpoint_transcript_start": 1093,
+  "transcript_lines_at_start": 1093,
+  "compact_transcript_start": 266,
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 17509,
+    "cache_read_tokens": 4023148,
+    "output_tokens": 16645,
+    "api_call_count": 13
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_014qd1NuoYQ3JyYPUby2QGgo",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "run"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "0ac643fb0ab0",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 322,
+        "end": 323,
+        "entry_ids": [
+          "38d33587-8c73-452d-a4a0-064677ee3f1f"
+        ],
+        "tool_use_id": "toolu_014qd1NuoYQ3JyYPUby2QGgo"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_014qd1NuoYQ3JyYPUby2QGgo"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: run",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 31
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-07-15T16:44:00.428615Z",
+    "agent_lines": 243,
+    "agent_removed": 104,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 243,
+    "total_lines_changed": 347,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 20,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.local.json": 20
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
