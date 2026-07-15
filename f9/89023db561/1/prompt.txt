@@ -1,0 +1,10 @@
+only pull questions with valid multiple choice answers. also, there are some formatting issues with some questions and answers: some characters are not displayed or formatted correctly on the webpage
+
+---
+
+add a 2nd paragraph beneath the intro paragraph in index.html and make the text smaller. it should say: App built w/ Opus 4.8 and
+          <a href="https://entire.io" target="_blank" rel="noopener">Entire</a>, the next developer platform capturing prompts, decisions, and reasoning behind AI-generated code and attaching it to your commits in git so the "why" behind your code never gets lost. Get on the waitlist now!
+
+---
+
+the user answers 1 question at a time and after submitting their answer, they see if they got it right or incorrect. keep track of how many questions each player gets correct and incorrect. once they get 5 incorrect, the quiz ends and they can add their nickname/name to the leaderboard
