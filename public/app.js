@@ -24,10 +24,15 @@ async function loadQuiz() {
 function renderQuizForm() {
   const form = document.getElementById("quiz-form");
   form.innerHTML = "";
-  for (const q of currentQuiz.questions) {
+  for (const [i, q] of currentQuiz.questions.entries()) {
     const block = document.createElement("div");
     block.className = "question-block";
     block.dataset.qid = q.id;
+
+    const qnum = document.createElement("div");
+    qnum.className = "qnum";
+    qnum.textContent = `Question ${i + 1} of ${currentQuiz.questions.length}`;
+    block.appendChild(qnum);
 
     const category = document.createElement("div");
     category.className = "category";
@@ -127,9 +132,14 @@ function renderResults() {
 
   const breakdown = document.getElementById("results-breakdown");
   breakdown.innerHTML = "";
-  for (const q of currentResult.questions) {
+  for (const [i, q] of currentResult.questions.entries()) {
     const block = document.createElement("div");
     block.className = "question-block";
+
+    const qnum = document.createElement("div");
+    qnum.className = "qnum";
+    qnum.textContent = `Question ${i + 1} of ${currentResult.questions.length}`;
+    block.appendChild(qnum);
 
     const category = document.createElement("div");
     category.className = "category";
