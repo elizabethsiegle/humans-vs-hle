@@ -1,0 +1,13 @@
+after i click submit on a question, the submit answer button does not go away. it should go away temporarily after it is revealed whether the answer was correct or not. also, next question should be hidden on a question until the answer for the current question was submitted. this means only 1 of those buttons is shown at a time
+
+---
+
+ok now after i click next question, the total score says 0/5 even though i got the first question correct so it should say 1/5
+
+---
+
+no. so i got 1/5 and then it kept going past 5, but the score did not update. the score should update past 5 if the user keeps going (aka if they dont miss 5) but then once they miss 5, do not show next question button and then show the textbox to get their username to add to the leaderboard and show the leaderboard
+
+---
+
+restart the leaderboard. make it empty
