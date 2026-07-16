@@ -1,0 +1,41 @@
+/impeccable init
+
+---
+
+/impeccable polish the main page
+
+---
+
+/impeccable audit
+
+---
+
+/impeccable document
+
+---
+
+/impeccable typeset
+
+---
+
+a and b
+
+---
+
+push and deploy
+
+---
+
+how are the questions received? include that in the readme
+
+---
+
+merge pls
+
+---
+
+do that cleanup please
+
+---
+
+add a warning somewhere on the homepage that says "google and llm usage allowed bc like my comp graphics textbook, it won't help on an open-book exam"
