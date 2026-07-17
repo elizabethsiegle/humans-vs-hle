@@ -68,6 +68,64 @@
   "session_metrics": {
     "turn_count": 6
   },
+  "summary": {
+    "intent": "Clean up the HLE quiz question bank to only valid multiple-choice questions with correctly rendered text, add a small credit paragraph to the page, and then convert the quiz from an all-at-once form into a one-question-at-a-time 'survival' format (ends after 5 wrong answers, then leaderboard).",
+    "outcome": "Filtered 158→140 questions (removed 18 with raw LaTeX/markup), fixed multi-line rendering via a new setText()/.preformatted CSS approach, added a smaller credit paragraph linking to Entire, deployed via wrangler, then implemented a full survival quiz mode (new /api/quiz/answer endpoint, server-authoritative scoring, updated client UI/CSS/tests) with all 43 tests passing and the full flow verified live via wrangler dev + curl; changes are staged but not yet committed or deployed.",
+    "learnings": {
+      "repo": [
+        "public/app.js renders question/choice text via textContent with no LaTeX/Markdown engine, so any raw markup (\\mathsf, $...$, ^{}, ~{}, *emphasis*) shows literally on the page",
+        "scripts/build-questions.py originally only scanned the question stem for LaTeX markers using a short hardcoded list; answer choices were never checked, letting markup leak through",
+        "src/questions.json is generated with ensure_ascii=True (\\u-escaped) — must match this encoding when regenerating to keep diffs clean",
+        "public/styles.css uses default white-space: normal, so multi-line content (grid puzzles, code snippets, walking directions) collapsed to unreadable single lines before the .preformatted fix",
+        "vitest.config.ts had no exclude pattern, so vitest descended into .claude/worktrees/** nested git checkouts and ran duplicate/stale tests",
+        "The quiz/leaderboard design is server-authoritative for anti-cheat: answer keys are never sent to the client ahead of time, and final score is graded server-side only on questions actually answered, not trusted from client tallies",
+        ".claude/worktrees/* are transient worktree checkouts that get accidentally staged by `git add .` as embedded git repos and must be gitignored"
+      ],
+      "code": [
+        {
+          "path": "scripts/build-questions.py",
+          "finding": "Replaced stem-only LaTeX marker check with a comprehensive has_markup() regex applied to both the stem and every choice"
+        },
+        {
+          "path": "public/app.js",
+          "finding": "Added a shared setText() helper that detects multi-line content and tags it with a .preformatted class (monospace + pre-wrap); applied to stems/choices in both quiz and results views"
+        },
+        {
+          "path": "public/styles.css",
+          "finding": "Added .preformatted (monospace, white-space: pre-wrap) and .intro-credit (12px, smaller than 15px intro) classes"
+        },
+        {
+          "path": "vitest.config.ts",
+          "finding": "Added exclude pattern for .claude/worktrees/** to prevent vitest from discovering nested worktree checkouts"
+        },
+        {
+          "path": "src/index.ts",
+          "finding": "Added POST /api/quiz/answer {token, id, answer} → {correct, correctAnswer} for immediate per-question feedback without leaking future answers; /api/quiz/submit now grades only questions actually reached"
+        },
+        {
+          "path": "src/questions.ts",
+          "finding": "Increased served question pool size to 30 (category-diverse) to support longer survival runs"
+        }
+      ],
+      "workflow": [
+        "When filtering a data file for markup, first test the filter's drop list against real trigger tokens per question to catch false positives (e.g. bare `}`/`^` from C code or ASCII exponents) before applying it destructively",
+        "Verify JSON regeneration preserves the original file's unicode-escaping convention to keep git diffs to pure deletions/insertions with no encoding noise",
+        "When no browser automation is available, verify server-side logic (new endpoints, scoring) end-to-end via wrangler dev + curl rather than skipping verification entirely",
+        "After a UI restructure, grep for all getElementById calls and confirm each resolves to an existing element to catch dangling DOM references"
+      ]
+    },
+    "friction": [
+      "vitest initially reported failures that turned out to be from a stray .claude/worktrees/readme checkout being incorrectly discovered by the test runner, requiring a config fix to exclude it",
+      "`git add .` staged the .claude/worktrees/readme directory as an embedded git repository, triggering a git warning and requiring unstage + .gitignore fix",
+      "No browser/Chromium CLI available in the environment, so the new survival-mode client UI could only be verified via static checks (DOM-ID cross-reference, typecheck) plus a fully-exercised server API, not actual browser rendering"
+    ],
+    "open_items": [
+      "Box-drawing/shade glyphs (◫◨▩) in the grid-puzzle question aren't guaranteed monospace-width in every font, so perfect column alignment isn't guaranteed even with the .preformatted fix — user was offered the option to drop grid/ASCII-art questions entirely instead",
+      "The LLM-comparison stat and share image on the results screen were kept as-is (now computed over however many questions the player reached) — user hasn't confirmed whether this framing still makes sense for the survival format",
+      "Survival-format changes (11 files) are staged locally but not yet committed or deployed via wrangler",
+      "User was not yet given a chance to click through the new survival UI live (npm run dev) since only server-side flow was verified"
+    ]
+  },
   "initial_attribution": {
     "calculated_at": "2026-07-15T07:24:49.502131Z",
     "agent_lines": 340,
