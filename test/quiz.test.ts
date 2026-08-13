@@ -58,21 +58,24 @@ describe("simulateModelComparison", () => {
   ];
 
   it("computes the average model correct-rate and the outperform gap", () => {
-    // rng always returns 0, so accuracy=1 model always "passes" (0 < 1)
-    // and accuracy=0 model always "fails" (0 < 0 is false).
-    const result = simulateModelComparison(10, 5, models, () => 0);
+    // Expected correct = accuracy × total, so accuracy=1 → 10 and accuracy=0 → 0.
+    const result = simulateModelComparison(10, 5, models);
     expect(result.modelsAverageCorrect).toBe(5); // (10 + 0) / 2
     expect(result.humanCorrect).toBe(5);
     expect(result.outperformPercent).toBe(0); // (5 - 5) / 10 * 100
   });
 
   it("produces a positive outperform percent when models beat the human", () => {
-    const result = simulateModelComparison(10, 0, models, () => 0);
+    const result = simulateModelComparison(10, 0, models);
     expect(result.outperformPercent).toBeCloseTo(50); // (5 - 0) / 10 * 100
   });
 
   it("produces a negative outperform percent when the human beats the models", () => {
-    const result = simulateModelComparison(10, 10, models, () => 0);
+    const result = simulateModelComparison(10, 10, models);
     expect(result.outperformPercent).toBeCloseTo(-50); // (5 - 10) / 10 * 100
+  });
+
+  it("is deterministic — identical inputs yield identical output", () => {
+    expect(simulateModelComparison(10, 4)).toEqual(simulateModelComparison(10, 4));
   });
 });

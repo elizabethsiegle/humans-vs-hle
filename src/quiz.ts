@@ -47,21 +47,23 @@ export interface ModelComparison {
   outperformPercent: number;
 }
 
-export function simulateModelComparison(
+// Deterministic by design: a given score always yields the same comparison.
+// Each model's expected correct count on `total` questions is its published
+// HLE accuracy × total (the mean of independent Bernoulli trials), so we use
+// that expectation directly instead of re-rolling coin flips per submit. That
+// keeps a shared result link showing the same numbers every time it loads.
+export function computeModelComparison(
   total: number,
   humanCorrect: number,
-  models: ModelConfig[] = MODELS,
-  rng: () => number = Math.random
+  models: ModelConfig[] = MODELS
 ): ModelComparison {
-  const perModelCorrect = models.map((model) => {
-    let correct = 0;
-    for (let i = 0; i < total; i++) {
-      if (rng() < model.accuracy) correct++;
-    }
-    return correct;
-  });
+  const perModelCorrect = models.map((model) => model.accuracy * total);
   const modelsAverageCorrect =
     perModelCorrect.reduce((sum, n) => sum + n, 0) / models.length;
   const outperformPercent = total === 0 ? 0 : ((modelsAverageCorrect - humanCorrect) / total) * 100;
   return { modelsAverageCorrect, humanCorrect, outperformPercent };
 }
+
+// Back-compat alias: callers and tests still import `simulateModelComparison`,
+// but there's nothing simulated about it anymore.
+export const simulateModelComparison = computeModelComparison;

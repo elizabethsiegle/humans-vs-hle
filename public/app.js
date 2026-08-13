@@ -170,6 +170,64 @@ async function finishQuiz() {
   showView("results");
 }
 
+// Draw the two-bar "you vs the bots" comparison. Both bars share one 0→total
+// scale, so their lengths are directly comparable. The model figure is a
+// deterministic expected value (accuracy × total), so a shared result link
+// always shows the same head-to-head.
+function renderHeadToHead() {
+  const { humanCorrect, modelsAverageCorrect } = currentResult.comparison;
+  const total = currentResult.total;
+  const container = document.getElementById("results-headtohead");
+  const bars = container.querySelector(".h2h-bars");
+  bars.innerHTML = "";
+
+  const rows = [
+    { cls: "h2h-you", label: "🧠 You", value: humanCorrect },
+    { cls: "h2h-bots", label: "🤖 Frontier LLMs (avg)", value: modelsAverageCorrect },
+  ];
+
+  const pending = []; // [fill element, target width %] — set after a frame so the bar sweeps in
+  for (const r of rows) {
+    // Whole scores stay whole (7 / 10); the model average is fractional (4.0 / 10).
+    const shown = Number.isInteger(r.value) ? String(r.value) : r.value.toFixed(1);
+
+    const row = document.createElement("div");
+    row.className = "h2h-row";
+
+    const label = document.createElement("div");
+    label.className = "h2h-label";
+    const name = document.createElement("span");
+    name.textContent = r.label;
+    const val = document.createElement("span");
+    val.className = "h2h-value";
+    val.textContent = `${shown} / ${total}`;
+    label.appendChild(name);
+    label.appendChild(val);
+
+    const track = document.createElement("div");
+    track.className = "h2h-track";
+    const fill = document.createElement("div");
+    fill.className = `h2h-fill ${r.cls}`;
+    fill.setAttribute("role", "img");
+    fill.setAttribute("aria-label", `${r.label}: ${shown} out of ${total} correct`);
+    const pct = total === 0 ? 0 : Math.max(0, Math.min(100, (r.value / total) * 100));
+    pending.push([fill, pct]);
+    track.appendChild(fill);
+
+    row.appendChild(label);
+    row.appendChild(track);
+    bars.appendChild(row);
+  }
+
+  container.hidden = false;
+  // Layout settles at width:0, then we set the real widths so the CSS width
+  // transition animates the sweep. (Under prefers-reduced-motion the transition
+  // is disabled globally, so the bars just appear at their final length.)
+  requestAnimationFrame(() => {
+    for (const [fill, pct] of pending) fill.style.width = `${pct}%`;
+  });
+}
+
 function renderResults() {
   document.getElementById(
     "results-score"
@@ -180,6 +238,8 @@ function renderResults() {
     missed >= MAX_INCORRECT
       ? `You answered ${currentResult.score} correctly before missing ${MAX_INCORRECT}. These are brutal — the bots struggle too.`
       : `You cleared all ${currentResult.total} questions with ${currentResult.score} correct — incredible.`;
+
+  renderHeadToHead();
 
   const pct = currentResult.comparison.outperformPercent;
   const comparisonText =
