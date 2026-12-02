@@ -314,6 +314,13 @@ button.secondary:hover {
   font-size: clamp(28px, 6vw, 38px);
   text-align: center;
   margin-bottom: 6px;
+  animation: score-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes score-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 #results-comparison {
@@ -324,6 +331,77 @@ button.secondary:hover {
   padding: 14px 16px;
   font-weight: 500;
   font-size: 16px;
+}
+
+/* ---- Head-to-head: you vs the bots ---- */
+#results-headtohead {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin: 16px 0;
+}
+
+#results-headtohead[hidden] {
+  display: none;
+}
+
+.h2h-title {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.h2h-row {
+  margin-bottom: 14px;
+}
+.h2h-row:last-child {
+  margin-bottom: 0;
+}
+
+.h2h-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.h2h-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The two bars share one 0→total scale, so their lengths are directly
+   comparable at a glance. */
+.h2h-track {
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #f3f0fb;
+  overflow: hidden;
+}
+
+.h2h-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px 0 0 999px;
+  /* Grow from empty on reveal; disabled under prefers-reduced-motion below. */
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pink for the human, purple for the bots — validated as a distinct
+   categorical pair; the ink border + direct labels carry identity so the
+   fills never have to stand on color alone. */
+.h2h-you {
+  background: var(--accent);
+}
+.h2h-bots {
+  background: var(--primary);
 }
 
 .correct {
